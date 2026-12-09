@@ -5,14 +5,14 @@ import { AgGridReact, type AgGridReactProps } from "ag-grid-react";
 
 ModuleRegistry.registerModules([AllCommunityModule]);
 
-/** Thème Ag Grid aligné sur le backoffice (voir backoffice.css). */
+/** Thème Ag Grid aligné sur le backoffice : jetons de couleur de globals.css. */
 const theme = themeQuartz.withParams({
-  accentColor: "#c2410c",
-  backgroundColor: "#ffffff",
-  foregroundColor: "#1d1d1f",
-  borderColor: "#e8e8ed",
-  headerBackgroundColor: "#ffffff",
-  headerTextColor: "#5f5f66",
+  accentColor: "var(--accent)",
+  backgroundColor: "var(--surface)",
+  foregroundColor: "var(--text)",
+  borderColor: "var(--line-soft)",
+  headerBackgroundColor: "var(--surface)",
+  headerTextColor: "var(--muted)",
   headerFontWeight: 600,
   headerFontSize: 12.5,
   fontFamily: ["-apple-system", "BlinkMacSystemFont", "SF Pro Text", "Helvetica Neue", "Arial", "sans-serif"],
@@ -20,11 +20,11 @@ const theme = themeQuartz.withParams({
   rowHeight: 52,
   headerHeight: 44,
   wrapperBorderRadius: 20,
-  wrapperBorder: { color: "#e8e8ed" },
-  rowBorder: { color: "#f0f0f3" },
+  wrapperBorder: { color: "var(--line-soft)" },
+  rowBorder: { color: "var(--line-faint)" },
   columnBorder: false,
-  rowHoverColor: "#fafafa",
-  selectedRowBackgroundColor: "#fff1e6",
+  rowHoverColor: "var(--hover)",
+  selectedRowBackgroundColor: "var(--accent-soft)",
   spacing: 8,
   cellHorizontalPaddingScale: 1,
   // Le focus est dessiné par backoffice.css (anneau unique) : on coupe celui d'Ag Grid en édition

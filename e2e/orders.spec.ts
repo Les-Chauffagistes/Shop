@@ -58,7 +58,6 @@ test("parcours nominal : commander deux machines, payer, commande confirmée", a
   // Facture : adresse de paiement, montant, réservation
   await page.waitForURL(/\/mes-commandes\/[0-9a-f-]+\?nouvelle=1$/);
   await expect(page.getByRole("heading", { name: "Payer en bitcoins" })).toBeVisible();
-  await expect(page.getByText("Facture créée")).toBeVisible();
   await expect(page.getByText("Machines réservées jusqu'à")).toBeVisible();
   const orderId = new URL(page.url()).pathname.split("/").pop()!;
   const me = await apiAs(baseURL!, customer);

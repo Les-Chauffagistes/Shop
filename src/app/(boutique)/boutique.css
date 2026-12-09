@@ -1,6 +1,6 @@
 /*
  * Boutique publique : jetons, boutons, champs et messages du backoffice (`.bo`), mise en page plus
- * aérée. Contrastes : texte blanc uniquement sur --accent (#c2410c, 5,2:1) ; l'orange vif reste décoratif.
+ * aérée. Contrastes : texte blanc uniquement sur --accent ; --accent-bright reste décoratif.
  */
 .shop {
   font-size: 16px;
@@ -32,7 +32,7 @@
 }
 .shop-nav a[aria-current="page"] {
   background: var(--text);
-  color: #fff !important;
+  color: var(--on-accent) !important;
 }
 .shop-account {
   margin-left: auto;
@@ -151,7 +151,7 @@
   transition: box-shadow 160ms ease, transform 160ms ease;
 }
 .shop-card:hover {
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 12px 32px oklch(from var(--shadow) l c h / 0.08);
   transform: translateY(-2px);
 }
 /* Statut et nom du lot, au-dessus du nom du modèle */
@@ -715,17 +715,113 @@
   font-size: 15px;
   overflow-wrap: anywhere;
 }
+.shop-pay-wallet {
+  justify-self: start;
+}
 .shop-pay-deadline {
-  font-size: 15px;
+  margin: 0;
 }
 .shop-countdown {
   color: var(--muted);
 }
+.shop-countdown::before {
+  content: "· ";
+}
 .shop-refresh {
   display: flex;
   align-items: center;
+  gap: 4px 12px;
+  flex-wrap: wrap;
+  margin: 0;
+}
+.shop-link-btn {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+.shop-link-btn:disabled {
+  color: var(--muted);
+  cursor: default;
+}
+.shop-pay-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   gap: 12px;
   flex-wrap: wrap;
+}
+
+/* Frise du paiement : Envoi → Détecté → Confirmé */
+.shop-steps {
+  display: flex;
+  list-style: none;
+  margin: 0 0 4px;
+  padding: 0;
+  gap: 8px;
+}
+.shop-step {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.shop-step:first-child {
+  flex: none;
+}
+.shop-step + .shop-step::before {
+  content: "";
+  flex: 1 1 16px;
+  height: 2px;
+  background: var(--line-soft);
+  border-radius: 1px;
+}
+.shop-step-done + .shop-step::before {
+  background: var(--success);
+}
+.shop-step-dot {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2px solid var(--line-soft);
+  font-size: 12px;
+  font-weight: 650;
+}
+.shop-step-done {
+  color: var(--success);
+}
+.shop-step-done .shop-step-dot {
+  background: var(--success);
+  border-color: var(--success);
+  color: var(--on-accent);
+}
+.shop-step-current {
+  color: var(--text);
+  font-weight: 600;
+}
+.shop-step-current .shop-step-dot {
+  border-color: var(--accent);
+  color: var(--accent);
+  animation: shop-step-pulse 2s ease-in-out infinite;
+}
+@keyframes shop-step-pulse {
+  50% {
+    box-shadow: 0 0 0 5px var(--accent-soft);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .shop-step-current .shop-step-dot {
+    animation: none;
+  }
 }
 .shop-decision {
   display: grid;

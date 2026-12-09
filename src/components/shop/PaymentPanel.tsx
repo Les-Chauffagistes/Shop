@@ -88,10 +88,14 @@ export function RefreshStatus({ auto }: Readonly<{ auto: boolean }>) {
   }, [auto, router]);
 
   return (
-    <div className="shop-refresh">
+    <p className="shop-refresh bo-hint">
+      <span role="status">
+        {auto ? "Mise à jour automatique" : ""}
+        {at ? `${auto ? " · " : ""}vérifié à ${formatTime(at)}` : ""}
+      </span>
       <button
         type="button"
-        className="bo-btn bo-btn-secondary bo-btn-sm"
+        className="shop-link-btn"
         disabled={pending}
         onClick={() => {
           startTransition(() => router.refresh());
@@ -100,31 +104,55 @@ export function RefreshStatus({ auto }: Readonly<{ auto: boolean }>) {
       >
         {pending ? "Actualisation…" : "Actualiser"}
       </button>
-      <span className="bo-hint" role="status">
-        {at ? `État vérifié à ${formatTime(at)}.` : ""}
-        {auto && " Vérification automatique toutes les 15 secondes."}
-      </span>
-    </div>
+    </p>
+  );
+}
+
+/** Étapes du paiement vues par le client : envoyer, transaction vue (mempool), confirmée. */
+const STEPS = ["Envoi", "Détecté", "Confirmé"] as const;
+
+/**
+ * Frise de progression du paiement. `current` : index de l'étape en cours (0 : à envoyer,
+ * 1 : vu sur le réseau, en attente de confirmations, 2 : confirmé).
+ */
+export function PaymentProgress({ current }: Readonly<{ current: 0 | 1 | 2 }>) {
+  return (
+    <ol className="shop-steps" aria-label="Avancement du paiement">
+      {STEPS.map((label, i) => {
+        const state = i < current ? "done" : i === current ? "current" : "todo";
+        return (
+          <li key={label} className={`shop-step shop-step-${state}`} aria-current={state === "current" ? "step" : undefined}>
+            <span className="shop-step-dot" aria-hidden="true">
+              {state === "done" ? "✓" : i + 1}
+            </span>
+            <span className="shop-step-label">
+              {label}
+              {state === "done" && <span className="bo-visually-hidden"> (terminé)</span>}
+            </span>
+          </li>
+        );
+      })}
+    </ol>
   );
 }
 
 /**
- * Instructions de paiement : adresse Bitcoin de la facture, montant à envoyer (BTC et sats),
- * compte à rebours de la réservation. `toSendSats` : le reste à payer selon le serveur.
+ * Instructions de paiement : montant à envoyer (BTC et sats), adresse Bitcoin de la facture,
+ * ouverture dans le portefeuille, compte à rebours de la réservation. `toSendSats` : le reste à payer.
  */
 export function PaymentInstructions({
   address,
   toSendSats,
   expiresAt,
   showCountdown,
-  paymentSeen = false,
+  totalLabel,
 }: Readonly<{
   address: string;
   toSendSats: string;
   expiresAt: string;
   showCountdown: boolean;
-  /** Paiement complet vu, en attente de confirmations : plus de compte à rebours */
-  paymentSeen?: boolean;
+  /** Équivalent en euros affiché sous le montant (ex. « 1,00 € ») */
+  totalLabel?: string;
 }>) {
   const router = useRouter();
   const btc = btcForWallet(toSendSats);
@@ -132,36 +160,32 @@ export function PaymentInstructions({
     <div className="shop-pay">
       <div className="shop-pay-row">
         <span className="shop-pay-label" id="pay-amount">
-          Montant à envoyer
+          Montant
         </span>
         <p className="shop-pay-amount bo-num" aria-labelledby="pay-amount">
           {formatBtc(toSendSats)}
-          <small>{formatSats(toSendSats)}</small>
+          <small>
+            {formatSats(toSendSats)}
+            {totalLabel && <> · {totalLabel}</>}
+          </small>
         </p>
         <CopyButton text={btc} label="Le montant en BTC" />
       </div>
       <div className="shop-pay-row">
         <span className="shop-pay-label" id="pay-address">
-          Adresse Bitcoin de cette facture
+          Adresse
         </span>
         <p className="shop-pay-address bo-mono" aria-labelledby="pay-address">
           {address}
         </p>
         <CopyButton text={address} label="L'adresse" />
       </div>
-      <div className="bo-actions">
-        <a className="bo-btn bo-btn-secondary bo-btn-sm" href={`bitcoin:${address}?amount=${btc}`}>
-          Ouvrir dans mon portefeuille
-        </a>
-      </div>
-      {showCountdown && paymentSeen && (
-        <p className="shop-pay-deadline">
-          Paiement détecté : <strong>vos machines restent réservées</strong> le temps des confirmations du réseau Bitcoin.
-        </p>
-      )}
-      {showCountdown && !paymentSeen && (
-        <p className="shop-pay-deadline">
-          Machines réservées jusqu&apos;à <strong>{formatTime(expiresAt)}</strong>{" "}
+      <a className="bo-btn bo-btn-primary shop-pay-wallet" href={`bitcoin:${address}?amount=${btc}`}>
+        Ouvrir dans mon portefeuille
+      </a>
+      {showCountdown && (
+        <p className="shop-pay-deadline bo-hint">
+          Machines réservées jusqu&apos;à {formatTime(expiresAt)}{" "}
           <Countdown expiresAt={expiresAt} onExpire={() => router.refresh()} />
         </p>
       )}

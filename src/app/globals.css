@@ -1,12 +1,62 @@
+/*
+ * Palette : tout dérive de --accent, la seule couleur à modifier pour changer l'identité du site.
+ * Les variantes sont calculées en OKLCH (syntaxe de couleur relative) : luminosité fixe pour les
+ * neutres et les teintes claires, d'où des contrastes stables quel que soit l'accent choisi.
+ * Contraste à garantir en changeant --accent : texte blanc sur --accent ≥ 4,5:1 (#2973ff : 5,2:1),
+ * soit une luminosité OKLCH d'environ 0,58 au plus.
+ *
+ * Les couleurs d'état (danger, avertissement, succès, info, sondage) gardent une teinte fixe, car
+ * leur sens ne doit pas suivre la marque ; leur luminosité et leur saturation restent fixes aussi
+ * pour préserver les contrastes. Leurs variantes claires dérivent de leur propre base.
+ */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --accent: #2973ff;
+
+  /* Accent */
+  --accent-hover: oklch(from var(--accent) calc(l - 0.083) calc(c * 0.82) h);
+  --accent-bright: oklch(from var(--accent) calc(l + 0.152) calc(c * 1.07) calc(h + 10));
+  --accent-line: oklch(from var(--accent) 0.84 calc(c * 0.56) calc(h + 17));
+  --accent-soft: oklch(from var(--accent) 0.966 calc(c * 0.12) calc(h + 23));
+  --on-accent: #fff;
+
+  /* Neutres, légèrement teintés par l'accent */
+  --surface: #fff;
+  --bg: oklch(from var(--accent) 0.971 0.003 h);
+  --hover: oklch(from var(--accent) 0.985 0.002 h);
+  --line-faint: oklch(from var(--accent) 0.956 0.004 h);
+  --disabled-bg: oklch(from var(--accent) 0.944 0.005 h);
+  --line-soft: oklch(from var(--accent) 0.932 0.006 h);
+  --line: oklch(from var(--accent) 0.865 0.007 h);
+  --muted: oklch(from var(--accent) 0.488 0.011 h);
+  --disabled-text: oklch(from var(--accent) 0.452 0.011 h);
+  --text-soft: oklch(from var(--accent) 0.351 0.01 h);
+  --text: oklch(from var(--accent) 0.232 0.004 h);
+  --shadow: oklch(from var(--accent) 0.15 0.01 h);
+
+  /* États : teinte fixe, variantes dérivées de la base */
+  --danger: oklch(0.5 0.182 30);
+  --warning: oklch(0.479 0.112 60);
+  --success: oklch(0.466 0.112 153);
+  --info: oklch(0.431 0.121 257);
+  --survey: oklch(0.476 0.199 287);
+  --danger-soft: oklch(from var(--danger) 0.972 calc(c * 0.07) calc(h - 6));
+  --danger-line: oklch(from var(--danger) 0.878 calc(c * 0.27) calc(h - 4));
+  --danger-line-strong: oklch(from var(--danger) 0.833 calc(c * 0.37) calc(h - 5));
+  --warning-soft: oklch(from var(--warning) 0.98 calc(c * 0.22) calc(h + 29));
+  --warning-line: oklch(from var(--warning) 0.896 calc(c * 0.68) calc(h + 24));
+  --success-soft: oklch(from var(--success) 0.979 calc(c * 0.2) calc(h + 7));
+  --success-line: oklch(from var(--success) 0.883 calc(c * 0.57) calc(h + 6));
+  --info-soft: oklch(from var(--info) 0.955 calc(c * 0.16) h);
+  --survey-soft: oklch(from var(--survey) 0.953 calc(c * 0.13) calc(h + 11));
+
+  --background: var(--surface);
+  --foreground: var(--text);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: oklch(from var(--accent) 0.15 0.003 h);
+    --foreground: oklch(from var(--accent) 0.94 0.002 h);
   }
 }
 

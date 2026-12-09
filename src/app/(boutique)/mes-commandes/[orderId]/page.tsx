@@ -13,7 +13,7 @@ import { AddressBlock } from "@/components/shop/AddressBlock";
 import { CancelOrder, RefundAddressEditor, RefundDeposit, Renounce } from "@/components/shop/OrderActions";
 import { OrderLines, PaymentList, RefundList } from "@/components/shop/OrderParts";
 import { ShipmentInfo } from "@/components/shop/ShipmentInfo";
-import { PaymentInstructions, RefreshStatus } from "@/components/shop/PaymentPanel";
+import { PaymentInstructions, PaymentProgress, RefreshStatus } from "@/components/shop/PaymentPanel";
 import { loadOr404 } from "../../../_lib/load";
 import { loginUrl, pagePath } from "../../../_lib/login";
 
@@ -71,10 +71,11 @@ export default async function OrderPage({ params, searchParams }: PageProps<"/me
   const order = await loadOr404(orderId, (id) => getOrder(user.id, id));
   const { actions, payment } = order;
   const done = typeof sp.fait === "string" ? (DONE[sp.fait] ?? null) : null;
-  const created = sp.nouvelle === "1" && order.status === "pending_payment";
   const pending = order.status === "pending_payment";
   // Facture en attente d'un lot qui n'accepte plus de commande (annulé, expédié…) : plus de paiement à faire
   const payable = pending && order.batch.acceptsOrders;
+  // Paiement complet vu sur le réseau (mempool), en attente de confirmations : plus rien à envoyer
+  const seen = order.paymentSeenAt !== null;
   const underReview = payment.underReviewSats !== "0";
   // L'état du lot ne sert qu'à nommer son statut ; qui a annulé la facture se lit dans `cancelReason`
   const batchCancelled = order.batch.status === "cancelled";
@@ -118,12 +119,6 @@ export default async function OrderPage({ params, searchParams }: PageProps<"/me
       <div className="shop-order-detail">
         <div className="shop-order-col">
           <div className="shop-order-status" role="status" aria-live="polite">
-            {created && (
-              <div className="bo-alert bo-alert-success">
-                Facture créée : vos machines sont réservées jusqu&apos;à l&apos;heure indiquée. Payez le montant ci-dessous pour
-                confirmer votre commande.
-              </div>
-            )}
             {done && <div className="bo-alert bo-alert-success">{done}</div>}
           </div>
 
@@ -140,43 +135,46 @@ export default async function OrderPage({ params, searchParams }: PageProps<"/me
             </section>
           )}
 
-          {payable && payment.address && !hold && (
+          {payable && payment.address && !hold && seen && (
             <section className="shop-config" aria-labelledby="paiement">
-              <h2 id="paiement">{actions.awaitingTopUp ? "Paiement incomplet : complétez-le" : "Payer en bitcoins"}</h2>
-              {actions.awaitingTopUp ? (
-                <p>
-                  Nous avons reçu {formatSats(payment.receivedSats)} sur {formatSats(payment.expectedSats)}. Envoyez le reste
-                  à la même adresse avant la fin de la réservation.
-                </p>
-              ) : (
-                <p>
-                  Envoyez exactement ce montant à l&apos;adresse ci-dessous, en une ou plusieurs fois. Le paiement est
-                  détecté automatiquement ; votre commande est confirmée dès réception du montant complet.
-                </p>
-              )}
+              <PaymentProgress current={1} />
+              <h2 id="paiement">Paiement détecté</h2>
+              <p>
+                Votre transaction est arrivée sur le réseau Bitcoin. Il reste à attendre ses confirmations, en général
+                moins d&apos;une heure. <strong>Vous n&apos;avez plus rien à faire</strong> : vos machines restent
+                réservées et cette page se met à jour toute seule.
+              </p>
+              <RefreshStatus auto />
+            </section>
+          )}
+
+          {payable && payment.address && !hold && !seen && (
+            <section className="shop-config" aria-labelledby="paiement">
+              <PaymentProgress current={0} />
+              <h2 id="paiement">{actions.awaitingTopUp ? "Paiement incomplet" : "Payer en bitcoins"}</h2>
+              <p>
+                {actions.awaitingTopUp
+                  ? `Reçu : ${formatSats(payment.receivedSats)} sur ${formatSats(payment.expectedSats)}. Envoyez le reste à la même adresse.`
+                  : "Envoyez ce montant à cette adresse, depuis votre portefeuille."}
+              </p>
               <PaymentInstructions
                 address={payment.address}
                 toSendSats={payment.outstandingSats}
                 expiresAt={order.expiresAt}
                 showCountdown
-                paymentSeen={order.paymentSeenAt !== null}
+                totalLabel={actions.awaitingTopUp ? undefined : formatCents(order.totalAmount)}
               />
-              <p className="bo-hint">
-                Total de la facture : {formatCents(order.totalAmount)}, soit {formatSats(payment.expectedSats)} au cours
-                fixé à la création de la facture.
-              </p>
-              <RefreshStatus auto />
-              {(actions.canCancel || actions.canRequestRefund) && (
-                <div className="bo-actions">
-                  {actions.canRequestRefund && <RefundDeposit order={order} />}
-                  {actions.canCancel && <CancelOrder orderId={order.id} />}
-                </div>
-              )}
+              <div className="shop-pay-footer">
+                <RefreshStatus auto />
+                {actions.canRequestRefund && <RefundDeposit order={order} />}
+                {actions.canCancel && <CancelOrder orderId={order.id} />}
+              </div>
             </section>
           )}
 
           {hold && (
             <section className="bo-card" aria-labelledby="paiement-recu">
+              {hold === "settling" && <PaymentProgress current={2} />}
               <h2 id="paiement-recu">{HOLD_TITLES[hold]}</h2>
               <p className="bo-muted">
                 Nous avons reçu la totalité du paiement ({formatSats(payment.receivedSats)}). Il n&apos;y a plus rien à

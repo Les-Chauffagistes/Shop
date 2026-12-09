@@ -35,7 +35,9 @@ export default defineConfig({
     ? undefined
     : {
         command: `npx next dev --port ${port}`,
-        url: `${baseURL}/favicon.ico`,
+        // Fichier statique servi sans base : le webServer démarre avant le globalSetup qui crée la base _e2e,
+        // donc /api/health répondrait 503 jusqu'au timeout. Doit exister (src/app/icon.png), sinon 404 en boucle.
+        url: `${baseURL}/icon.png`,
         env: e2eAppEnv,
         reuseExistingServer: false,
         timeout: 180_000,
