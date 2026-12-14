@@ -1,7 +1,7 @@
 "use client";
 
 import { useId } from "react";
-import type { ApiFailure } from "@/components/backoffice/api";
+import type { ApiFailure } from "@/lib/api-client";
 import { Field, issueAt } from "@/components/backoffice/ui";
 import { addressOneLine, type PostalAddress } from "./AddressBlock";
 

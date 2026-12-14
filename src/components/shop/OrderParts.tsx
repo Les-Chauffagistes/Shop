@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import type { OrderDto } from "@/server/orders";
 import { formatCents } from "@/lib/decimal";
 import { formatDateTime } from "@/lib/dates";
-import { feePayerLabel, formatSats } from "@/components/money";
+import { feePayerLabel, formatSats } from "@/lib/money";
 
 /**
  * Machines de la facture, dans l'ordre de création (`position`), avec leur configuration. `extra` : contenu ajouté sous

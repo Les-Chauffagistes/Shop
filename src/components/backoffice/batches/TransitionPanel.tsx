@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { useId, useState } from "react";
 import { batchStatusLabel, nextAction } from "@/server/batch-status";
 import type { BatchDetail } from "@/server/batches";
-import { api, toFailure, type ApiFailure } from "../api";
+import { api, toFailure, type ApiFailure } from "@/lib/api-client";
 import { ConfirmDialog } from "../ConfirmDialog";
 import { ErrorAlert, Notice } from "../ui";
 import { UnsavedWarning } from "./UnsavedChanges";

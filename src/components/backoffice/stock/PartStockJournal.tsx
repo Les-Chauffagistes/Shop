@@ -7,7 +7,7 @@ import { useRouter } from "next/navigation";
 import { useId, useMemo, useState } from "react";
 import type { listMovements } from "@/server/part-stock";
 import { formatShortDateTime } from "@/lib/dates";
-import { api, toFailure, type ApiFailure } from "../api";
+import { api, toFailure, type ApiFailure } from "@/lib/api-client";
 import { DataGrid } from "../DataGrid";
 import { ErrorAlert, Field, Notice } from "../ui";
 

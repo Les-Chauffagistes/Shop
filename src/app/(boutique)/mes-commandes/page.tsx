@@ -9,7 +9,7 @@ import { machines } from "@/lib/plural";
 import { OrderStatusBadge } from "@/components/backoffice/OrderStatusBadge";
 import { LinkPending } from "@/components/shop/LinkPending";
 import { ShipmentSummary } from "@/components/shop/ShipmentSummary";
-import { loginUrl, pagePath } from "../../_lib/login";
+import { loginUrl, pagePath } from "../../_lib/login-url";
 
 export const metadata: Metadata = { title: "Mes commandes" };
 

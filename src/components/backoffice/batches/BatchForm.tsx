@@ -9,7 +9,7 @@ import { EDITABLE_FIELDS } from "@/server/batch-status";
 import type { BatchDetail } from "@/server/batches";
 import type { getModel, listModels } from "@/server/catalog";
 import { centsToInput, eurosToCents, formatCents } from "@/lib/decimal";
-import { api, ApiFailure, detailOf, toFailure } from "../api";
+import { api, ApiFailure, detailOf, toFailure } from "@/lib/api-client";
 import { ConfirmDialog } from "../ConfirmDialog";
 import { ErrorAlert, Field, MoneyInput, splitFieldFailure } from "../ui";
 import { UnsavedWarning, useUnsavedChanges } from "./UnsavedChanges";

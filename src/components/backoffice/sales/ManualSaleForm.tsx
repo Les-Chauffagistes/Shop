@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useId, useRef, useState, type SubmitEvent } from "react";
 import { formatCents } from "@/lib/decimal";
 import { addressPayload } from "@/components/shop/AddressFields";
-import { api, detailOf, toFailure, type ApiFailure } from "../api";
+import { api, detailOf, toFailure, type ApiFailure } from "@/lib/api-client";
 import { ErrorAlert, Field, issueAt } from "../ui";
 import { CustomerSection, defaultAddresses, useCustomerSearch, type SaleAddresses } from "./CustomerSection";
 import { SaleMachines, type SaleBatch } from "./SaleMachines";

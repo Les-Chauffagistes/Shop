@@ -38,3 +38,8 @@ const date = new Intl.DateTimeFormat("fr-FR", { timeZone: "Europe/Paris", day: "
 export function formatDate(iso: string): string {
   return date.format(new Date(iso));
 }
+
+/** Date ISO encore à venir (lue à l'heure du serveur au rendu de la page). */
+export function isFuture(iso: string | null): boolean {
+  return iso !== null && new Date(iso).getTime() > Date.now();
+}

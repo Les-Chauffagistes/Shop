@@ -6,7 +6,7 @@ import { useId, useMemo, useState } from "react";
 import { formatCents } from "@/lib/decimal";
 import { formatShortDateTime } from "@/lib/dates";
 import { plural } from "@/lib/plural";
-import { api } from "../api";
+import { api } from "@/lib/api-client";
 import { ConfirmDialog } from "../ConfirmDialog";
 import { DataGrid } from "../DataGrid";
 import { mailtoHref } from "../orders/ContactEmails";

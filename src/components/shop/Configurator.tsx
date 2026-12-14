@@ -3,12 +3,12 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type SubmitEvent } from "react";
-import { api, toFailure, type ApiFailure } from "@/components/backoffice/api";
+import { api, toFailure, type ApiFailure } from "@/lib/api-client";
 import { ErrorAlert, Field } from "@/components/backoffice/ui";
 import { formatCents } from "@/lib/decimal";
 import { buildLoginUrl, type LoginTarget } from "@/lib/login";
 import { machines } from "@/lib/plural";
-import { sumCents, timesCents } from "./format";
+import { sumCents, timesCents } from "@/lib/money";
 import { chosenValues, OptionMenus, selectionFrom, type OfferedMenu } from "./OptionMenus";
 
 export type { OfferedMenu };

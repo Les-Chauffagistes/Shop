@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { api, toFailure, type ApiFailure } from "../api";
+import { api, toFailure, type ApiFailure } from "@/lib/api-client";
 import { ErrorAlert, Field, issueAt, Notice } from "../ui";
 import type { Machine } from "./types";
 

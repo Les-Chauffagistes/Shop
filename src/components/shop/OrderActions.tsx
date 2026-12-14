@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import { machines } from "@/lib/plural";
 import { useEffect, useRef, useState, type SubmitEvent } from "react";
 import type { OrderDto } from "@/server/orders";
-import { api, toFailure, type ApiFailure } from "@/components/backoffice/api";
+import { api, toFailure, type ApiFailure } from "@/lib/api-client";
 import { ConfirmDialog } from "@/components/backoffice/ConfirmDialog";
 import { ErrorAlert, Field, issueAt, Notice } from "@/components/backoffice/ui";
 

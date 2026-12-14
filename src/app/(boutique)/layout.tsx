@@ -3,7 +3,7 @@ import Link from "next/link";
 import { unstable_rethrow } from "next/navigation";
 import { ShopNav } from "@/components/shop/ShopNav";
 import { getCurrentUser, type CurrentUser } from "@/server/auth";
-import { loginTarget } from "../_lib/login";
+import { loginTarget } from "../_lib/login-url";
 import "../backoffice/backoffice.css";
 import "./boutique.css";
 

@@ -1,6 +1,6 @@
 import { forbidden, redirect } from "next/navigation";
 import { getCurrentUser } from "@/server/auth";
-import { loginUrl as shopLoginUrl } from "../../_lib/login";
+import { loginUrl as shopLoginUrl } from "../../_lib/login-url";
 
 /** Connexion avec retour sur `path` ; une adresse hors de la boutique revient à l'accueil du backoffice. */
 export const loginUrl = (path: string) => shopLoginUrl(path, "/backoffice");

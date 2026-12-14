@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import { useId, useState } from "react";
 import type { getBatchPartNeeds } from "@/server/part-stock";
 import { formatDate } from "@/lib/dates";
-import { api, ApiFailure, toFailure } from "../api";
+import { api, ApiFailure, toFailure } from "@/lib/api-client";
 import { ConfirmDialog } from "../ConfirmDialog";
 import { ErrorAlert, Field, Notice } from "../ui";
 import { isShort, PressureBadge, shortfallSentence } from "./pressure";

@@ -8,7 +8,7 @@ import type { OrderStatus } from "../../../../prisma/generated/enums";
 import type { listAttentionOrders, listBatchOrders } from "@/server/backoffice-orders";
 import { formatCents } from "@/lib/decimal";
 import { formatShortDateTime } from "@/lib/dates";
-import { formatSats } from "@/components/money";
+import { formatSats } from "@/lib/money";
 import { DataGrid } from "../DataGrid";
 import { OrderStatusBadge } from "../OrderStatusBadge";
 import { ContactEmails } from "./ContactEmails";

@@ -21,7 +21,7 @@ import { DiscountForm } from "@/components/backoffice/orders/DiscountForm";
 import { ATTENTION_REASONS, CANCEL_REASONS, customerTitle } from "@/components/backoffice/orders/labels";
 import { OffchainRefundSend } from "@/components/backoffice/orders/OffchainRefundSend";
 import { OrderPayment } from "@/components/backoffice/orders/OrderPayment";
-import { formatSats } from "@/components/money";
+import { formatSats } from "@/lib/money";
 import { AddressBlock } from "@/components/shop/AddressBlock";
 import { ShipmentInfo } from "@/components/shop/ShipmentInfo";
 import { OrderLines, RefundList } from "@/components/shop/OrderParts";

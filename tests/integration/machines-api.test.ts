@@ -42,7 +42,7 @@ import { ADMIN, call, type Reply, SAME_ORIGIN, signIn } from "./http";
 
 // Jalon 5 / refonte R3a : routes machines du backoffice (réception, contrôle, statuts jusqu'à la livraison,
 // attribution manuelle, automatique et remplacement, machines en moins remboursées, machine reçue en plus d'une
-// palette, lectures) et parcours complets palette et stock. Les règles SQL elles-mêmes : machines-v6.test.ts,
+// palette, lectures) et parcours complets palette et stock. Les règles SQL elles-mêmes : machines-lifecycle.test.ts,
 // stock-pool.test.ts ; l'égalité des tables TS et SQL : machine-status-vs-sql.test.ts.
 
 const cookieJar = vi.hoisted(() => new Map<string, string>());

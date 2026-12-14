@@ -10,9 +10,9 @@ import { formatDateTime } from "@/lib/dates";
 import { machines } from "@/lib/plural";
 import { StatusBadge } from "@/components/backoffice/StatusBadge";
 import { OrderForm } from "@/components/shop/OrderForm";
-import { isFuture } from "@/components/shop/format";
+import { isFuture } from "@/lib/dates";
 import { loadOr404 } from "../../../../_lib/load";
-import { loginTarget, loginUrl } from "../../../../_lib/login";
+import { loginTarget, loginUrl } from "../../../../_lib/login-url";
 
 export const metadata: Metadata = { title: "Commander" };
 

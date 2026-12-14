@@ -3,7 +3,7 @@
 import { machines as machinesLabel, pluralS } from "@/lib/plural";
 import Link from "next/link";
 import { useId, useState } from "react";
-import { api } from "../api";
+import { api } from "@/lib/api-client";
 import { ConfirmDialog } from "../ConfirmDialog";
 import { ErrorAlert, Field, Notice } from "../ui";
 import { useMachineAction, type MachineAction } from "./useMachineAction";

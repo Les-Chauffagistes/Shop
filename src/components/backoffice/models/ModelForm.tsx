@@ -9,7 +9,7 @@ import { hashesToTerahashInput, terahashToHashes } from "@/lib/decimal";
 /** Bornes de l'API (docs/api.md, « Bornes de saisie ») : 1 à 20 hashboards, 10 000 TH/s au plus. */
 const MAX_HASHBOARDS = 20;
 const MAX_HASHES = 10n ** 16n;
-import { api, toFailure, type ApiFailure } from "../api";
+import { api, toFailure, type ApiFailure } from "@/lib/api-client";
 import { ConfirmDialog } from "../ConfirmDialog";
 import { ErrorAlert, Field, Notice, splitFieldFailure } from "../ui";
 

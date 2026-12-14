@@ -8,14 +8,14 @@ import { formatCents } from "@/lib/decimal";
 import { formatDateTime } from "@/lib/dates";
 import { machines } from "@/lib/plural";
 import { OrderStatusBadge } from "@/components/backoffice/OrderStatusBadge";
-import { formatSats } from "@/components/money";
+import { formatSats } from "@/lib/money";
 import { AddressBlock } from "@/components/shop/AddressBlock";
 import { CancelOrder, RefundAddressEditor, RefundDeposit, Renounce } from "@/components/shop/OrderActions";
 import { OrderLines, PaymentList, RefundList } from "@/components/shop/OrderParts";
 import { ShipmentInfo } from "@/components/shop/ShipmentInfo";
 import { PaymentInstructions, PaymentProgress, RefreshStatus } from "@/components/shop/PaymentPanel";
 import { loadOr404 } from "../../../_lib/load";
-import { loginUrl, pagePath } from "../../../_lib/login";
+import { loginUrl, pagePath } from "../../../_lib/login-url";
 
 export const metadata: Metadata = { title: "Ma commande" };
 

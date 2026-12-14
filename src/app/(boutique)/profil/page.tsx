@@ -3,7 +3,7 @@ import { redirect } from "next/navigation";
 import { getCurrentUser } from "@/server/auth";
 import { getProfile } from "@/server/profile";
 import { ProfileEmailForm } from "@/components/shop/ProfileEmailForm";
-import { loginUrl, pagePath } from "../../_lib/login";
+import { loginUrl, pagePath } from "../../_lib/login-url";
 
 export const metadata: Metadata = { title: "Mon profil" };
 

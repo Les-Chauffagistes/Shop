@@ -37,3 +37,13 @@ export function btcForWallet(sats: string): string {
 export function feePayerLabel(payer: "shop" | "user"): string {
   return payer === "shop" ? "à la charge de la boutique" : "à la charge de l'utilisateur";
 }
+
+/** Somme indicative de montants en centimes (chaînes décimales), sans flottant. */
+export function sumCents(values: readonly string[]): string {
+  return values.reduce((sum, v) => sum + BigInt(v), BigInt(0)).toString();
+}
+
+/** Montant × quantité, en centimes (chaîne décimale). */
+export function timesCents(cents: string, qty: number): string {
+  return (BigInt(cents) * BigInt(qty)).toString();
+}

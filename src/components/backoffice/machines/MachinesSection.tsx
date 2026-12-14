@@ -4,7 +4,7 @@ import { machines as machinesLabel, plural, pluralS } from "@/lib/plural";
 import type { GridApi } from "ag-grid-community";
 import { useId, useRef, useState } from "react";
 import { machineChangeNeedsNote } from "@/server/machine-status";
-import { api } from "../api";
+import { api } from "@/lib/api-client";
 import { ConfirmDialog } from "../ConfirmDialog";
 import { ErrorAlert, Notice } from "../ui";
 import { ControlDialog } from "./ControlDialog";

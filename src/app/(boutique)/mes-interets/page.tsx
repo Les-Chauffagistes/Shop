@@ -8,11 +8,11 @@ import { Notice } from "@/components/backoffice/ui";
 import { LinkPending } from "@/components/shop/LinkPending";
 import { OptionWithdrawalNotice, OutdatedChoiceNotice, PriceChangeNotice } from "@/components/shop/PriceChangeNotice";
 import { RemoveWishlist } from "@/components/shop/RemoveWishlist";
-import { lockedReason } from "@/components/shop/format";
+import { lockedReason } from "@/components/shop/locked-reason";
 import { machines } from "@/lib/plural";
 import { formatCents } from "@/lib/decimal";
 import { formatDate } from "@/lib/dates";
-import { loginUrl, pagePath } from "../../_lib/login";
+import { loginUrl, pagePath } from "../../_lib/login-url";
 
 export const metadata: Metadata = { title: "Mes intérêts" };
 

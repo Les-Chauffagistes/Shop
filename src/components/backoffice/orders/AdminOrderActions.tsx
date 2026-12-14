@@ -6,8 +6,8 @@ import { useEffect, useId, useRef, useState, type SubmitEvent } from "react";
 import type { getAdminOrder } from "@/server/backoffice-orders";
 import { formatCents } from "@/lib/decimal";
 import { formatDateTime } from "@/lib/dates";
-import { feePayerLabel, formatSats } from "@/components/money";
-import { api, detailOf, toFailure, type ApiFailure } from "../api";
+import { feePayerLabel, formatSats } from "@/lib/money";
+import { api, detailOf, toFailure, type ApiFailure } from "@/lib/api-client";
 import { ConfirmDialog } from "../ConfirmDialog";
 import { ErrorAlert, Field, issueAt } from "../ui";
 

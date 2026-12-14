@@ -2,7 +2,7 @@
 
 import { useId, useState } from "react";
 import { formatCents } from "@/lib/decimal";
-import { api, toFailure, type ApiFailure } from "../api";
+import { api, toFailure, type ApiFailure } from "@/lib/api-client";
 import { issueAt } from "../ui";
 import { FocusedError, useDone } from "./AdminOrderActions";
 

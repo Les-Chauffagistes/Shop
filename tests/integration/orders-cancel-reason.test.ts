@@ -241,7 +241,7 @@ describe("cause de l'annulation : atomicité et concurrence", () => {
   });
 });
 
-describe("versements d'une facture remboursée (order_payment_balance, v5l)", () => {
+describe("versements d'une facture remboursée (order_payment_balance)", () => {
   it("surplus resté puis versement arrivé après : montants distincts ; un remboursement postérieur éteint d'abord le surplus", async () => {
     const id = await paidOrder(1_000n);
     await prisma.$transaction((tx) => refundPrice(tx, id));

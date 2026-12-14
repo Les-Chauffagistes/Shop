@@ -65,7 +65,7 @@ export const serialRequired = (machineIds: readonly string[] = []) =>
     undefined,
     machineIds.length > 0 ? { details: { machineIds: [...machineIds] } } : {},
   );
-export const lineNotFound =() => new ApiError(404, "line_not_found", "Ligne de commande introuvable.");
+export const lineNotFound = () => new ApiError(404, "line_not_found", "Ligne de commande introuvable.");
 
 // ─── Entrées ───
 

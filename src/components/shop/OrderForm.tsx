@@ -3,14 +3,14 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type SubmitEvent } from "react";
-import { api, detailOf, toFailure, type ApiFailure } from "@/components/backoffice/api";
+import { api, detailOf, toFailure, type ApiFailure } from "@/lib/api-client";
 import { ErrorAlert, Field, issueAt } from "@/components/backoffice/ui";
 import { formatCents } from "@/lib/decimal";
 import { buildLoginUrl, type LoginTarget } from "@/lib/login";
 import { machines } from "@/lib/plural";
 import type { PostalAddress } from "./AddressBlock";
 import { addressPayload, AddressFields, EMPTY_ADDRESS, type AddressChoice } from "./AddressFields";
-import { sumCents } from "./format";
+import { sumCents } from "@/lib/money";
 import { chosenValues, OptionMenus, type OfferedMenu } from "./OptionMenus";
 
 /** Machine souhaitée pendant le sondage, reprise telle quelle (configuration figée). */

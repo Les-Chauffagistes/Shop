@@ -4,7 +4,7 @@ import { useRef, useState } from "react";
 import { expectedHeader, MAX_CSV_LENGTH } from "@/lib/machine-csv";
 import { machines as machinesLabel, plural, pluralS } from "@/lib/plural";
 import { MACHINE_FUNCTIONAL_LABELS } from "@/server/machine-status";
-import { api, toFailure, type ApiFailure } from "../api";
+import { api, toFailure, type ApiFailure } from "@/lib/api-client";
 import { ConfirmDialog } from "../ConfirmDialog";
 import { ErrorAlert, Field } from "../ui";
 import type { MachineAction } from "./useMachineAction";

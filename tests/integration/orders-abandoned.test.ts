@@ -29,7 +29,7 @@ import {
 
 // Jalon 4, migration v5c : anti-accaparement sous toutes ses formes (délai après tout abandon,
 // plafond d'abandons par utilisateur et par lot ; depuis l1 le blocage dure order_block_duration_hours et
-// les renoncements comptent aussi : tests/integration/orders-l1.test.ts), paiement partiel qui ne
+// les renoncements comptent aussi : tests/integration/orders-renunciation-fees-and-blocks.test.ts), paiement partiel qui ne
 // réserve que jusqu'à l'expiration, remboursement d'un paiement partiel avant l'expiration, paiement
 // partiel inférieur aux frais réseau, fin anticipée de la journée de priorité.
 

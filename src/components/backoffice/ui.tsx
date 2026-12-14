@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useId, type ReactNode } from "react";
-import type { ApiBlocker, ApiFailure } from "./api";
+import type { ApiBlocker, ApiFailure } from "@/lib/api-client";
 
 /** Champ de formulaire : libellé, aide et erreur reliés au contrôle (aria-describedby). */
 export function Field({

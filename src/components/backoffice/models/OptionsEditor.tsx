@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 import type { getModel, OptionDto } from "@/server/catalog";
 import { centsToInput, eurosToCents, formatCents } from "@/lib/decimal";
-import { api, ApiFailure, toFailure } from "../api";
+import { api, ApiFailure, toFailure } from "@/lib/api-client";
 import { ConfirmDialog } from "../ConfirmDialog";
 import { ErrorAlert, Field, MoneyInput, splitFieldFailure } from "../ui";
 import { describeParts, PartsPicker, type Part, type PartLink } from "./PartsPicker";

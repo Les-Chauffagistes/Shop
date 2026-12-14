@@ -287,7 +287,7 @@ describe("attentionOf / planAdminRefund", () => {
     expect(attentionOf(partial)).toMatchObject({ canAccept: false, label: expect.not.stringContaining("appoint") });
   });
 
-  it("excédent d'une facture payée resté sans remboursement : l'admin décide, quel qu'en soit le montant (v5h)", () => {
+  it("excédent d'une facture payée resté sans remboursement : l'admin décide, quel qu'en soit le montant", () => {
     const b = {
       ...balance, status: "paid" as const, receivedSats: 100_300n, refundDueSats: 300n, unsettledSats: 300n, overpaymentUnrefunded: true,
     };

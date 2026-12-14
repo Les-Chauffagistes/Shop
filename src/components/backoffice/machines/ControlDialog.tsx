@@ -3,7 +3,7 @@
 import { useId, useState } from "react";
 import type { MachineFunctionalStatus } from "../../../../prisma/generated/enums";
 import { HASHBOARD_LABELS, MACHINE_FUNCTIONAL_LABELS, machineChangeNeedsNote } from "@/server/machine-status";
-import { api } from "../api";
+import { api } from "@/lib/api-client";
 import { ConfirmDialog } from "../ConfirmDialog";
 import { ErrorAlert, Field } from "../ui";
 import type { MachineAction } from "./useMachineAction";

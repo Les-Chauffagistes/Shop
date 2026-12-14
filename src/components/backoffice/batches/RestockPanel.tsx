@@ -7,7 +7,7 @@ import type { BatchDetail } from "@/server/batches";
 import { eurosToCents, formatCents } from "@/lib/decimal";
 import { formatDateTime } from "@/lib/dates";
 import { machines as machinesLabel } from "@/lib/plural";
-import { api, ApiFailure, toFailure } from "../api";
+import { api, ApiFailure, toFailure } from "@/lib/api-client";
 import { ErrorAlert, Field, issueAt, MoneyInput, Notice } from "../ui";
 
 /** Borne de l'API (docs/api.md, réassort) : prix total de 0 à 100 000 000,00 €. */

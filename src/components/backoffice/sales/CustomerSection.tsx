@@ -4,7 +4,7 @@ import { useEffect, useId, useState } from "react";
 import type { searchCustomers } from "@/server/manual-sales";
 import { addressOneLine } from "@/components/shop/AddressBlock";
 import { AddressFields, EMPTY_ADDRESS, type AddressChoice } from "@/components/shop/AddressFields";
-import { api, toFailure, type ApiFailure } from "../api";
+import { api, toFailure, type ApiFailure } from "@/lib/api-client";
 import { Field, issueAt } from "../ui";
 import { customerTitle } from "../orders/labels";
 

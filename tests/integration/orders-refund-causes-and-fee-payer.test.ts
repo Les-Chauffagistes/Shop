@@ -160,7 +160,7 @@ describe("motif et payeur des frais réseau (refund_cause_fee_payer)", () => {
   });
 });
 
-describe("aucune décision automatique sur un excédent (v5h)", () => {
+describe("aucune décision automatique sur un excédent", () => {
   it("excédent, même au-dessus des frais : jamais d'initiateur system, « à traiter » jusqu'à la décision de l'admin", async () => {
     const batchId = await createBatch(catalog, { quantity: 5 });
     for (const extraSats of [FEE, FEE * 10n]) {

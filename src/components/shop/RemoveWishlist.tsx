@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { api, toFailure, type ApiFailure } from "@/components/backoffice/api";
+import { api, toFailure, type ApiFailure } from "@/lib/api-client";
 import { ConfirmDialog } from "@/components/backoffice/ConfirmDialog";
 import { ErrorAlert } from "@/components/backoffice/ui";
 import { formatDateTime } from "@/lib/dates";

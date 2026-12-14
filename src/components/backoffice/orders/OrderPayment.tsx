@@ -1,7 +1,7 @@
 import type { getAdminOrder } from "@/server/backoffice-orders";
 import { formatCents } from "@/lib/decimal";
 import { formatDateTime } from "@/lib/dates";
-import { formatSats } from "@/components/money";
+import { formatSats } from "@/lib/money";
 import { PaymentList } from "@/components/shop/OrderParts";
 import { FULL_PAYMENT_HOLDS } from "./labels";
 

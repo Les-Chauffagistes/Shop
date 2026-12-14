@@ -2,7 +2,7 @@
 
 import { useState, type SubmitEvent } from "react";
 import { eurosToCents, formatCents } from "@/lib/decimal";
-import { api, toFailure, type ApiFailure } from "../api";
+import { api, toFailure, type ApiFailure } from "@/lib/api-client";
 import { ConfirmDialog } from "../ConfirmDialog";
 import { Field, issueAt, MoneyInput } from "../ui";
 import { DestinationField, FocusedError, useDone } from "./AdminOrderActions";

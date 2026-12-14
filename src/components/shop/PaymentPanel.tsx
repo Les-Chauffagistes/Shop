@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, useTransition } from "react";
-import { btcForWallet, formatBtc, formatSats } from "@/components/money";
+import { btcForWallet, formatBtc, formatSats } from "@/lib/money";
 import { formatTime } from "@/lib/dates";
 
 /** Intervalle du rafraîchissement automatique d'une facture en attente (lecture serveur légère). */

@@ -515,7 +515,7 @@ describe("option retirée d'un lot : wishlists ajustées, l'admin confirme, l'ut
   });
 });
 
-describe("revue qualité v5k : autorisations, isolation des e-mails, comptes exacts", () => {
+describe("autorisations, isolation des e-mails, comptes exacts", () => {
   it("classer sans suite et lectures backoffice : 401 sans session, 403 pour un client ; motif absent ou blanc = aucun motif", async () => {
     const paid = await paidOrder(900n);
     await as(null);

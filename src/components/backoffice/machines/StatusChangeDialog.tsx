@@ -3,7 +3,7 @@
 import { useId, useState } from "react";
 import type { MachineLogisticalStatus } from "../../../../prisma/generated/enums";
 import { machines as machinesLabel } from "@/lib/plural";
-import { api } from "../api";
+import { api } from "@/lib/api-client";
 import { ConfirmDialog } from "../ConfirmDialog";
 import { ErrorAlert, Field } from "../ui";
 import type { MachineAction } from "./useMachineAction";

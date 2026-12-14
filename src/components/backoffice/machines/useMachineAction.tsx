@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { formatCents } from "@/lib/decimal";
 import { formatShortDateTime } from "@/lib/dates";
-import { toFailure, type ApiFailure } from "../api";
+import { toFailure, type ApiFailure } from "@/lib/api-client";
 import { ConfirmDialog } from "../ConfirmDialog";
 import { mailtoHref } from "../orders/ContactEmails";
 import { outcomeSentence, type Refund } from "./outcome-sentence";

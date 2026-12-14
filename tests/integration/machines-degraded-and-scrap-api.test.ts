@@ -29,7 +29,7 @@ import { ADMIN, call, type Reply, SAME_ORIGIN, signIn } from "./http";
 
 // Jalon 5 bis, lot backend : routes et erreurs des décisions de Hugo du 2026-11-16 (numéro de série à la réception,
 // rebut réversible, annulation admin d'une facture en attente, blocages de sortie du Contrôle, motif de remboursement par
-// table, vue client « machine attribuée », compteurs degraded). Règles SQL : machines-v7.test.ts.
+// table, vue client « machine attribuée », compteurs degraded). Règles SQL : machines-degraded-and-scrap-sql.test.ts.
 
 const cookieJar = vi.hoisted(() => new Map<string, string>());
 vi.mock("next/headers", () => ({

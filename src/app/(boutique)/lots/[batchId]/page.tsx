@@ -8,10 +8,10 @@ import { formatDateTime } from "@/lib/dates";
 import { StatusBadge } from "@/components/backoffice/StatusBadge";
 import { Configurator } from "@/components/shop/Configurator";
 import { LinkPending } from "@/components/shop/LinkPending";
-import { isFuture } from "@/components/shop/format";
+import { isFuture } from "@/lib/dates";
 import { machines } from "@/lib/plural";
 import { loadOr404 } from "../../../_lib/load";
-import { loginTarget } from "../../../_lib/login";
+import { loginTarget } from "../../../_lib/login-url";
 
 export const metadata: Metadata = { title: "Fiche produit" };
 

@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type SubmitEvent } from "react";
-import { api, toFailure, type ApiFailure } from "@/components/backoffice/api";
+import { api, toFailure, type ApiFailure } from "@/lib/api-client";
 import { ErrorAlert, Field, issueAt, Notice } from "@/components/backoffice/ui";
 
 /**

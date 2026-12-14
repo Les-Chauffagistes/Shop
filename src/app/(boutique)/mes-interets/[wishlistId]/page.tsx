@@ -6,10 +6,10 @@ import { getWishlist } from "@/server/wishlists";
 import { Configurator } from "@/components/shop/Configurator";
 import { OptionWithdrawalNotice, OutdatedChoiceNotice, PriceChangeNotice } from "@/components/shop/PriceChangeNotice";
 import { RemoveWishlist } from "@/components/shop/RemoveWishlist";
-import { lockedReason } from "@/components/shop/format";
+import { lockedReason } from "@/components/shop/locked-reason";
 import { formatCents } from "@/lib/decimal";
 import { loadOr404 } from "../../../_lib/load";
-import { loginTarget, loginUrl, pagePath } from "../../../_lib/login";
+import { loginTarget, loginUrl, pagePath } from "../../../_lib/login-url";
 
 export const metadata: Metadata = { title: "Modifier ma configuration" };
 
