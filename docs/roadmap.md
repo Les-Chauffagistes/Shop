@@ -8,7 +8,7 @@
 - **Livré** : jalons 0 à 5 (dont 5 bis, ter et quater), jalon R complet (refonte machines et stock, vente manuelle, expédition par commande `Shipment`, montage conforme, import CSV du contrôle), jalon L1. Le détail jalon par jalon est dans `docs/roadmap-historique.md`.
 - **En attente** : jalon L2 (conformité légale, attend le juriste), déploiement du staging (voir « Déploiement staging » plus bas) et les questions de « Questions ouvertes ».
 - **Qualité** : audit du 2026-12-14 (types partagés, catalogue d'erreurs séparé, tests renommés par sujet, code mort retiré) ; branche `refactor/qualite`. Suite complète : lint et typecheck propres, `test:unit` 470, `test:integration` 1141.
-- **Tests instables connus** : `machine-status-vs-sql` (échoue une fois dans la suite complète, passe seul) et `e2e/montage-ui.spec.ts` (échoue quand il suit d'autres specs, passe seul).
+- **Tests instables connus** : `machine-status-vs-sql` (échoue une fois dans la suite complète, passe seul) ; `e2e/montage-ui.spec.ts` et « actions groupées » de `machines-reception-and-scrap.spec.ts` (délai dépassé au premier chargement à froid de `next dev`, passent en relançant seuls).
 
 ### Avant de travailler
 - Docker Desktop doit tourner (`open -a Docker`), puis `npm run db:up` (base de dev `localhost:5440`, base de tests `localhost:5441`, noms finissant par `_test`). Sans `.env`, copier `.env.example`. Base de dev à zéro : `npm run db:reset`.
