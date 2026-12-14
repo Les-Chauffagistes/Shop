@@ -1,8 +1,8 @@
-import type { OptionKind, Prisma } from "../../prisma/generated/client";
+import type { OptionKind } from "../../prisma/generated/client";
 import { batchNotFound } from "./batches";
-import { getDb } from "./db";
 import { ApiError } from "./errors";
 import { bigintToJson } from "./http";
+import type { Tx, Db } from "./types";
 
 /**
  * Configuration d'une machine (wishlist ou ligne de commande) : instantané complet du choix.
@@ -13,8 +13,6 @@ import { bigintToJson } from "./http";
  * Utilisé par la wishlist (jalon 3) et la commande (jalon 4), dans leur transaction.
  */
 
-type Tx = Prisma.TransactionClient;
-type Db = Tx | ReturnType<typeof getDb>;
 
 /** Un menu visible du lot : sa valeur par défaut et les valeurs proposées, au prix effectif. */
 export type MenuOffer = { optionId: string; defaultValueId: string | null; prices: ReadonlyMap<string, bigint> };

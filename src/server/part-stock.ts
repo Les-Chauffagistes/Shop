@@ -1,12 +1,13 @@
 import { z } from "zod";
 import { type PartMovementKind, type PartOrderStatus, Prisma } from "../../prisma/generated/client";
-import type { Actor } from "./batches";
+import type { Actor } from "./types";
 import { authUserIdToDb } from "./auth";
 import { batchNotFound } from "./batches";
 import { partNotFound } from "./catalog";
 import { getDb } from "./db";
 import { ApiError } from "./errors";
 import { intBetween, label, optionalText } from "./http";
+import type { Db } from "./types";
 
 /**
  * Stock des produits d'options (Part) : stock commun à tous les lots, journal append-only
@@ -16,8 +17,6 @@ import { intBetween, label, optionalText } from "./http";
  * Toutes les règles sont garanties en base ; ce module les devance pour des messages clairs.
  */
 
-type Tx = Prisma.TransactionClient;
-type Db = Tx | ReturnType<typeof getDb>;
 
 export const partOrderNotFound = () => new ApiError(404, "part_order_not_found", "Commande de produit introuvable.");
 

@@ -1,5 +1,4 @@
-import type { Prisma } from "../../prisma/generated/client";
-import type { getDb } from "./db";
+import type { Db } from "./types";
 
 /**
  * Réglages de la boutique (table ShopSettings, une ligne, imposés par la base) : plafond de
@@ -7,7 +6,6 @@ import type { getDb } from "./db";
  * d'environnement (décision du jalon 4) : la base est la source unique, relue à chaque usage.
  */
 
-type Db = Prisma.TransactionClient | ReturnType<typeof getDb>;
 
 export type ShopSettings = {
   wishlistMaxPerUserPerBatch: number;

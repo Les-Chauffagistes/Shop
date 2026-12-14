@@ -4,6 +4,7 @@ import { getDb } from "./db";
 import { BATCH_STATUS_LABELS } from "./batch-status";
 import { ApiError, type Blocker } from "./errors";
 import { bigintToJson, cents, intBetween, label, optionalText, position, positiveBigint } from "./http";
+import type { Tx } from "./types";
 
 /**
  * Catalogue backoffice : modèles de mineur, menus d'options et leurs valeurs, pièces.
@@ -17,7 +18,6 @@ import { bigintToJson, cents, intBetween, label, optionalText, position, positiv
  * « au moins deux valeurs proposées » s'applique à la publication d'un lot (batch-status.ts).
  */
 
-type Tx = Prisma.TransactionClient;
 
 export const modelNotFound = () => new ApiError(404, "model_not_found", "Modèle introuvable.");
 export const optionNotFound = () => new ApiError(404, "option_not_found", "Menu d'options introuvable.");

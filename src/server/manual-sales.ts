@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { OffchainMeans, type Prisma } from "../../prisma/generated/client";
 import { authUserIdToDb } from "./auth";
-import { type Actor, batchNotFound } from "./batches";
+import { batchNotFound } from "./batches";
 import { writeConfiguration } from "./configurations";
 import { getDb } from "./db";
 import { ApiError } from "./errors";
@@ -11,6 +11,7 @@ import { freeMachinesFor } from "./machines";
 import { checkManualSale, resolveContactEmail } from "./order-rules";
 import { addressInput, choices, loadOrderingContext, resolveAddress, rethrowCreationFailure } from "./orders";
 import { optionalContactEmail } from "./profile";
+import type { Tx, Actor } from "./types";
 
 /**
  * Vente manuelle (backoffice, refonte R5, décisions Hugo 2026-11-11) : l'admin vend au comptoir, par téléphone… une
@@ -25,7 +26,6 @@ import { optionalContactEmail } from "./profile";
  * verrous identique à la boutique : utilisateur, (lot partagé : configurations), facture, lignes, machines, lot.
  */
 
-type Tx = Prisma.TransactionClient;
 
 /** Motif tracé d'une vente manuelle quand l'admin n'en saisit pas (Order.manual_reason, non vide). */
 export const DEFAULT_MANUAL_REASON = "Vente au comptoir";

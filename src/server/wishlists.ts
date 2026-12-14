@@ -14,6 +14,7 @@ import { ApiError, apiErrorOf, WISHLIST_CONVERTED_CANCEL } from "./errors";
 import { machines } from "../lib/plural";
 import { bigintToJson, intBetween } from "./http";
 import { readShopSettings } from "./shop-settings";
+import type { Tx, Db } from "./types";
 
 /**
  * Manifestation d'intérêt (wishlist) : une ligne = une machine souhaitée sur un lot, sans argent,
@@ -25,8 +26,6 @@ import { readShopSettings } from "./shop-settings";
  * sauf une wishlist convertie en commande payée (trigger Wishlist_guard_converted en dernier rempart).
  */
 
-type Tx = Prisma.TransactionClient;
-type Db = Tx | ReturnType<typeof getDb>;
 
 export const wishlistNotFound = () => new ApiError(404, "wishlist_not_found", "Manifestation d'intérêt introuvable.");
 

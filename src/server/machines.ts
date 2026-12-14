@@ -13,7 +13,7 @@ import {
 import { machines as machinesLabel, plural } from "../lib/plural";
 import { authUserIdToDb } from "./auth";
 import { batchStatusLabel } from "./batch-status";
-import { type Actor, batchNotFound } from "./batches";
+import { batchNotFound } from "./batches";
 import { getDb } from "./db";
 import { modelNotFound } from "./catalog";
 import { ApiError, describeConstraint, type JsonValue, pgFailureOf } from "./errors";
@@ -26,6 +26,7 @@ import {
 } from "./machine-status";
 import { cancelOrderLines, shipmentDto } from "./orders";
 import { getPaymentService } from "./payment-service";
+import type { Tx, Db, Actor } from "./types";
 
 /**
  * Machines (backoffice, jalon 5 et refonte R3) : lecture (liste filtrée, fiche, machines et commandes d'un lot,
@@ -46,12 +47,10 @@ import { getPaymentService } from "./payment-service";
  * Ordre des verrous : factures → lignes → machines (par id) → lot(s).
  */
 
-type Tx = Prisma.TransactionClient;
 
 const ASSIGNABLE_PALETTE: ReadonlySet<BatchStatus> = new Set(["inspection", "tuning", "packaging", "in_transit"]);
 /** Machine remise au transporteur ou livrée : plus de remplacement ni de retrait (OrderLineAssignment_shipped) */
 const SHIPPED: ReadonlySet<MachineLogisticalStatus> = new Set(["in_transit", "delivered"]);
-type Db = Tx | ReturnType<typeof getDb>;
 
 /** Écritures en bloc (jusqu'à quelques milliers de machines) : délai de transaction relevé (défaut Prisma : 5 s). */
 const BULK = { timeout: 60_000 } as const;

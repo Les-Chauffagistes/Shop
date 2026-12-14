@@ -6,7 +6,6 @@ import type {
   OrderChannel,
   OrderStatus,
   PaymentMethod,
-  Prisma,
   RefundCause,
   RefundFeePayer,
   RefundInitiator,
@@ -14,7 +13,7 @@ import type {
 } from "../../prisma/generated/client";
 import { authUserIdToDb } from "./auth";
 import { batchStatusLabel } from "./batch-status";
-import { type Actor, batchNotFound } from "./batches";
+import { batchNotFound } from "./batches";
 import { getDb } from "./db";
 import { ApiError, apiErrorOf, REFUND_ADDRESS_OFFCHAIN } from "./errors";
 import { bigintToJson, centsBetween, optionalText } from "./http";
@@ -51,6 +50,7 @@ import {
 import { assignOrderMachines } from "./machines";
 import { settleOrder } from "./payments";
 import { getPaymentService } from "./payment-service";
+import type { Db, Actor } from "./types";
 
 /**
  * Factures côté backoffice (whitelist) : liste « à traiter », commandes d'un lot, détail d'une
@@ -61,8 +61,6 @@ import { getPaymentService } from "./payment-service";
  * frais réseau découle toujours du motif (refund_cause_fee_payer, en base), jamais d'un choix libre.
  */
 
-type Tx = Prisma.TransactionClient;
-type Db = Tx | ReturnType<typeof getDb>;
 
 // ─── Entrées ───
 

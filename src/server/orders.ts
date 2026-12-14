@@ -36,6 +36,7 @@ import {
 } from "./order-rules";
 import { getPaymentService } from "./payment-service";
 import { optionalContactEmail } from "./profile";
+import type { Tx, Db } from "./types";
 
 /**
  * Factures de l'utilisateur connecté (précommande, puis commande simple) : création sur un lot
@@ -47,8 +48,6 @@ import { optionalContactEmail } from "./profile";
  * Chacun ne voit que ses factures : celle d'un autre répond 404, comme une facture inconnue.
  */
 
-type Tx = Prisma.TransactionClient;
-type Db = Tx | ReturnType<typeof getDb>;
 
 export const orderNotFound = () => new ApiError(404, "order_not_found", "Facture introuvable.");
 

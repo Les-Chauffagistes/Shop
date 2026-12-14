@@ -1,6 +1,5 @@
 import { createHash, timingSafeEqual } from "node:crypto";
 import { z } from "zod";
-import type { Prisma } from "../../prisma/generated/client";
 import { getConfig } from "./config";
 import { getDb } from "./db";
 import { ApiError } from "./errors";
@@ -9,6 +8,7 @@ import { assignOrderMachines } from "./machines";
 import { loadBalance, writeWholeCancellation } from "./orders";
 import { settlementStep } from "./order-rules";
 import { getPaymentService } from "./payment-service";
+import type { Tx } from "./types";
 
 /**
  * Paiements reçus (point d'entrée interne `POST /api/internal/payments`, appelé par le service de
@@ -23,7 +23,6 @@ import { getPaymentService } from "./payment-service";
  * reprend là où il s'était arrêté.
  */
 
-type Tx = Prisma.TransactionClient;
 
 const sats = z
   .string({ error: 'Montant en satoshis attendu, sous forme de chaîne (ex. "150000")' })

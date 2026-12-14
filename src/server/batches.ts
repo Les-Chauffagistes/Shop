@@ -29,6 +29,7 @@ import {
 import { getDb } from "./db";
 import { ApiError, pgFailureOf } from "./errors";
 import { bigintToJson, cents, centsBetween, intBetween, optionalText } from "./http";
+import type { Tx, Db, Actor } from "./types";
 
 /**
  * Lots (backoffice) : création en brouillon (palette ou lot de stock), lecture avec compteurs, modification selon le
@@ -39,9 +40,6 @@ import { bigintToJson, cents, centsBetween, intBetween, optionalText } from "./h
  * (fonctions SQL batch_menus / batch_offered_values, voir ./batch-settings.ts).
  */
 
-type Tx = Prisma.TransactionClient;
-type Db = Tx | ReturnType<typeof getDb>;
-export type Actor = { authUserId: string };
 
 export const batchNotFound = () => new ApiError(404, "batch_not_found", "Lot introuvable.");
 
