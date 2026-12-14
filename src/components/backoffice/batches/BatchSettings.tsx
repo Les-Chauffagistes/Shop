@@ -5,7 +5,8 @@ import { useState, useTransition } from "react";
 import type { BatchDetail } from "@/server/batches";
 import { formatTime } from "@/lib/dates";
 import { Notice } from "../ui";
-import { applicableDraft, BatchForm, describeDraft, type BatchDraft } from "./BatchForm";
+import { BatchForm } from "./BatchForm";
+import { applicableDraft, describeDraft, type BatchDraft } from "./batch-draft";
 
 type Models = Parameters<typeof BatchForm>[0]["models"];
 

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { reconcileAfterSave } from "@/components/backoffice/batches/BatchForm";
+import { reconcileAfterSave } from "@/components/backoffice/batches/batch-draft";
 import { EDITABLE_FIELDS } from "@/server/batch-status";
 import type { BatchDetail } from "@/server/batches";
 
