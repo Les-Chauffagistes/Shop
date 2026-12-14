@@ -11,7 +11,7 @@
 // Triggers « différés » : évalués au COMMIT ; une opération multi-requêtes
 // (remplacement, annulation + remboursement…) se fait dans une seule transaction.
 // Chaque erreur métier de trigger porte son nom dans le message : `(constraint "Nom")`
-// (PrismaPg ne transmet pas le champ CONSTRAINT ; src/server/errors.ts lit le message).
+// (PrismaPg ne transmet pas le champ CONSTRAINT ; src/server/db-errors.ts lit le message).
 
 // ─────────────────────────────────────────────
 // Enums
