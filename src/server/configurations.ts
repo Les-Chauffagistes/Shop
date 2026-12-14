@@ -19,7 +19,7 @@ export type MenuOffer = { optionId: string; defaultValueId: string | null; price
 
 export type Choice = { optionId: string; optionValueId: string };
 
-export type ItemToWrite = { optionId: string; optionValueId: string; unitPrice: bigint };
+type ItemToWrite = { optionId: string; optionValueId: string; unitPrice: bigint };
 
 const NOT_OFFERED_MESSAGE = "Une des options choisies n'est plus proposée sur ce lot.";
 
@@ -147,7 +147,7 @@ export function publicOptionsDto(menus: readonly OfferedMenu[]) {
 }
 
 /** Offre d'un lot au format du domaine pur (buildConfigurationItems). */
-export function toMenuOffers(menus: readonly OfferedMenu[]): MenuOffer[] {
+function toMenuOffers(menus: readonly OfferedMenu[]): MenuOffer[] {
   return menus.map((m) => ({
     optionId: m.id,
     defaultValueId: m.values.find((v) => v.isDefault)?.id ?? null,
@@ -186,7 +186,7 @@ async function namedNotOffered(tx: Tx, error: NotOfferedError): Promise<ApiError
 }
 
 /** Instantané d'une configuration : prix de revente du lot et items au prix effectif. */
-export type ConfigurationSnapshot = { modelId: string; basePrice: bigint; items: ItemToWrite[]; amount: bigint };
+type ConfigurationSnapshot = { modelId: string; basePrice: bigint; items: ItemToWrite[]; amount: bigint };
 
 /**
  * Instantané complet pour le lot, dans la transaction `tx`. Verrou partagé du lot (FOR KEY SHARE) :

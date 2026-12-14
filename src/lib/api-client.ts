@@ -4,7 +4,7 @@
  * portant le message français de l'API, affichable tel quel (docs/api.md, « Erreurs »).
  */
 
-export type ApiIssue = { path: string; message: string };
+type ApiIssue = { path: string; message: string };
 
 /** Élément qui empêche une suppression ou une modification (docs/api.md, « Erreurs »). */
 export type ApiBlocker = { kind: "batch" | "option_value" | "part_order" | "stock_movement"; id: string; label: string };

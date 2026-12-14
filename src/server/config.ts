@@ -124,7 +124,7 @@ const envSchema = z
     });
   });
 
-export type Config = {
+type Config = {
   databaseUrl: string;
   jwtSecret: Uint8Array;
   backofficeUserIds: ReadonlySet<string>;

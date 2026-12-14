@@ -21,7 +21,7 @@ export const ACCESS_TOKEN_COOKIE = "access_token";
  * il n'est converti en `bigint` qu'à la frontière de la base (colonnes BIGINT, Prisma `BigInt`).
  * Pas de `number` : au-delà de 2^53 il perdrait des chiffres en silence.
  */
-export type AccessTokenClaims = { authUserId: string; pseudo: string | null };
+type AccessTokenClaims = { authUserId: string; pseudo: string | null };
 
 /** Plus grand BIGINT Postgres : un `sub` plus grand ne peut pas exister côté auth-service. */
 const MAX_AUTH_USER_ID = 9_223_372_036_854_775_807n;

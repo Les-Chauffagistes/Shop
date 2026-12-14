@@ -115,7 +115,7 @@ export function isInHand(status: MachineLogisticalStatus): boolean {
 }
 
 /** Ce que l'UI sait d'une machine pour proposer ses actions (le serveur décide). */
-export type MachineFacts = {
+type MachineFacts = {
   logistical: MachineLogisticalStatus;
   functional: MachineFunctionalStatus;
   batchStatus: BatchStatus;
@@ -128,7 +128,7 @@ export type MachineFacts = {
   mountingConform: boolean;
 };
 
-export type MachineChange = {
+type MachineChange = {
   to: MachineLogisticalStatus;
   toLabel: string;
   /** Libellé du bouton */

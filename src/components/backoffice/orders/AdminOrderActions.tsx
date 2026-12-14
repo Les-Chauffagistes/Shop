@@ -15,7 +15,7 @@ export type AdminOrder = Awaited<ReturnType<typeof getAdminOrder>>;
 type CauseOption = { cause: string; label: string; networkFeePayer: "shop" | "user" };
 
 /** Confirmation affichée par la page après une décision (`?fait=…`). */
-export type AdminDone = "acceptee" | "remboursee" | "annulees" | "adresse" | "classee" | "rabais" | "rendu" | "annulee";
+type AdminDone = "acceptee" | "remboursee" | "annulees" | "adresse" | "classee" | "rabais" | "rendu" | "annulee";
 
 export function useDone(orderId: string) {
   const router = useRouter();

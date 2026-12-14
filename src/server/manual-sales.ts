@@ -30,7 +30,7 @@ import type { Tx, Actor } from "./types";
 /** Motif tracé d'une vente manuelle quand l'admin n'en saisit pas (Order.manual_reason, non vide). */
 export const DEFAULT_MANUAL_REASON = "Vente au comptoir";
 
-export const customerNotFound = () => new ApiError(422, "unknown_user", "Client introuvable.");
+const customerNotFound = () => new ApiError(422, "unknown_user", "Client introuvable.");
 
 // ─── Entrées ───
 

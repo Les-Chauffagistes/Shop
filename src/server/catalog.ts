@@ -27,7 +27,7 @@ export const partNotFound = () => new ApiError(404, "part_not_found", "Pièce in
 // ─── Entrées ───
 
 /** Bornes de saisie (docs/api.md, « Bornes ») : refusent les fautes de frappe, pas les cas réels. */
-export const MAX_HASHRATE = 10n ** 16n; // 10 PH/s
+const MAX_HASHRATE = 10n ** 16n; // 10 PH/s
 export const MAX_HASHBOARDS = 20;
 
 export const modelInput = z.strictObject({

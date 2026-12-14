@@ -9,7 +9,7 @@ import { plural } from "@/lib/plural";
  */
 
 /** "1.600" → "1,6" ; "0" → "0". Mise en forme seulement (aucun calcul). */
-export function formatPressure(pressure: string): string {
+function formatPressure(pressure: string): string {
   const [whole, fraction = ""] = pressure.split(".");
   const trimmed = trimTrailingZeros(fraction);
   return trimmed ? `${whole},${trimmed}` : whole;

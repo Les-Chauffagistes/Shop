@@ -9,7 +9,7 @@ import { formatTime } from "@/lib/dates";
 const POLL_MS = 15_000;
 
 /** Bouton « Copier » : copie un texte, l'annonce aux lecteurs d'écran. */
-export function CopyButton({ text, label }: Readonly<{ text: string; label: string }>) {
+function CopyButton({ text, label }: Readonly<{ text: string; label: string }>) {
   const [copied, setCopied] = useState(false);
   return (
     <button
@@ -43,7 +43,7 @@ function remaining(ms: number): string {
  * Compte à rebours de la réservation (heure du navigateur : indicatif ; l'heure de fin vient du
  * serveur). Rendu seulement après le montage, pour ne pas différer du rendu serveur.
  */
-export function Countdown({ expiresAt, onExpire }: Readonly<{ expiresAt: string; onExpire?: () => void }>) {
+function Countdown({ expiresAt, onExpire }: Readonly<{ expiresAt: string; onExpire?: () => void }>) {
   const [now, setNow] = useState<number | null>(null);
   const expired = useRef(false);
   useEffect(() => {

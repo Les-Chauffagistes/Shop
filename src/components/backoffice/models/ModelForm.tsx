@@ -16,7 +16,7 @@ import { ErrorAlert, Field, Notice, splitFieldFailure } from "../ui";
 type Model = Awaited<ReturnType<typeof getModel>>;
 
 /** Lots qui utilisent le modèle (ce qui bloque sa suppression). */
-export type ModelUsage = { batches: { id: string; name: string }[]; total: number };
+type ModelUsage = { batches: { id: string; name: string }[]; total: number };
 
 /** Création ou modification des caractéristiques d'un modèle. */
 export function ModelForm({ model, returnTo, usage }: Readonly<{ model?: Model; returnTo?: "lot"; usage?: ModelUsage }>) {

@@ -25,9 +25,9 @@ export type SettingRow = {
 type SettingValues = Pick<SettingRow, "enabled" | "priceOverride" | "maxQty">;
 
 /** Réglage sans effet : valeur proposée au prix catalogue, sans limite. */
-export const NEUTRAL: SettingValues = { enabled: true, priceOverride: null, maxQty: null };
+const NEUTRAL: SettingValues = { enabled: true, priceOverride: null, maxQty: null };
 
-export const isNeutral = (s: SettingValues) => s.enabled && s.priceOverride === null && s.maxQty === null;
+const isNeutral = (s: SettingValues) => s.enabled && s.priceOverride === null && s.maxQty === null;
 
 /** Ce qui change entre deux listes de réglages, par famille de champs (EDITABLE_FIELDS). */
 export function settingsChanges(current: readonly SettingRow[], next: readonly SettingRow[]) {
@@ -53,7 +53,7 @@ export function newlyWithdrawn(current: readonly SettingRow[], next: readonly Se
   return next.filter((s) => !s.enabled && (before.get(s.optionValueId) ?? NEUTRAL).enabled).map((s) => s.optionValueId);
 }
 
-export type SettingWrites = { create: SettingRow[]; update: SettingRow[]; remove: string[] };
+type SettingWrites = { create: SettingRow[]; update: SettingRow[]; remove: string[] };
 
 /** Place le réglage `wanted` d'une valeur dans `writes` (création, mise à jour ou suppression). */
 function planOneSettingWrite(
@@ -109,7 +109,7 @@ export function planSettingWrites(
 /** Menu applicable au lot (`batch_menus`) et existence de sa ligne BatchOption. */
 export type MenuState = { optionId: string; hidden: boolean; hasRow: boolean };
 
-export type HiddenWrites = { create: string[]; update: { optionId: string; hidden: boolean }[] };
+type HiddenWrites = { create: string[]; update: { optionId: string; hidden: boolean }[] };
 
 /**
  * Écritures qui masquent exactement les menus `hidden` (liste complète) parmi les menus

@@ -8,7 +8,7 @@
 
 export type CsvBoardStatus = "ok" | "degraded" | "dead";
 
-export type CsvRow = {
+type CsvRow = {
   /** Numéro de ligne du fichier (1 = en-tête) */
   line: number;
   name: string;
@@ -17,13 +17,13 @@ export type CsvRow = {
   boards: (CsvBoardStatus | null)[];
 };
 
-export type CsvIssue = {
+type CsvIssue = {
   /** Numéro de ligne du fichier ; absent pour une erreur d'en-tête ou de fichier */
   line?: number;
   message: string;
 };
 
-export type ParsedCsv = { rows: CsvRow[]; issues: CsvIssue[] };
+type ParsedCsv = { rows: CsvRow[]; issues: CsvIssue[] };
 
 const BOARD_STATUS_ALIASES: Record<string, CsvBoardStatus> = {
   ok: "ok",

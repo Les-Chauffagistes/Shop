@@ -150,7 +150,7 @@ export const blockReleaseInput = z.strictObject({
 // ─── Lecture ───
 
 /** Motif proposé à l'admin : libellé, et qui paie les frais réseau (refund_cause_fee_payer, lu en base). */
-export type RefundCauseOption = { cause: RefundCause; label: string; networkFeePayer: RefundFeePayer };
+type RefundCauseOption = { cause: RefundCause; label: string; networkFeePayer: RefundFeePayer };
 
 async function causeOptions(db: Db, causes: readonly RefundCause[]): Promise<RefundCauseOption[]> {
   if (causes.length === 0) return [];

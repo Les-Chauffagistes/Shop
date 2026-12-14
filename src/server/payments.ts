@@ -64,7 +64,7 @@ export function requirePaymentService(request: Request) {
 }
 
 /** Ce que le traitement automatique a fait. */
-export type SettlementAction = "accepted" | "refunded_no_stock";
+type SettlementAction = "accepted" | "refunded_no_stock";
 
 /**
  * Traitement automatique d'une facture après un paiement (ou à la demande de l'admin) :

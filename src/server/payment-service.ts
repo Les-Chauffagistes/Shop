@@ -11,7 +11,7 @@ import { getConfig } from "./config";
  *
  * Argent : centimes et satoshis en `bigint`, jamais de nombre à virgule.
  */
-export interface PaymentService {
+interface PaymentService {
   /**
    * Adresse de réception propre à la facture (jamais réutilisée : la base l'impose aussi par un index
    * unique, et une facture n'est jamais supprimée) et montant attendu en sats au taux du moment, figé.

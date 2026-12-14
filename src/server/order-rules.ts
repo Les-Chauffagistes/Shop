@@ -34,7 +34,7 @@ export function displayStatus(status: OrderStatus, expiresAt: Date, now: Date): 
 }
 
 /** Précommande, ou commande simple : machines reçues et triées (palette en Tuning, Packaging) ou en stock. */
-export type OrderKind = "preorder" | "order";
+type OrderKind = "preorder" | "order";
 
 export const ORDER_KIND_LABELS: Record<OrderKind, string> = { preorder: "Précommande", order: "Commande" };
 
@@ -302,7 +302,7 @@ export type PaymentBalance = {
 };
 
 /** Paiement Bitcoin complet reçu (reçu >= attendu) ; toujours faux pour une vente hors chaîne. */
-export function bitcoinPaidInFull(b: Pick<PaymentBalance, "expectedSats" | "receivedSats">): boolean {
+function bitcoinPaidInFull(b: Pick<PaymentBalance, "expectedSats" | "receivedSats">): boolean {
   return b.expectedSats !== null && b.receivedSats >= b.expectedSats;
 }
 
@@ -377,7 +377,7 @@ export function planUserRefund(b: PaymentBalance, networkFeeSats: bigint): { amo
 
 // ─── Backoffice « à traiter » ───
 
-export type AttentionReason =
+type AttentionReason =
   | "admin_decision"
   | "user_decision"
   | "awaiting_decision"
@@ -543,7 +543,7 @@ export function resolveContactEmail(given: string | null, profileEmail: string |
 }
 
 /** Remboursement par l'admin : nature, sats bruts sortis du solde, motifs permis (le premier n'est pas un défaut : l'admin choisit). */
-export type AdminRefundPlan = { kind: "overpayment" | "cancellation"; amountSats: bigint; causes: RefundCause[] };
+type AdminRefundPlan = { kind: "overpayment" | "cancellation"; amountSats: bigint; causes: RefundCause[] };
 
 /**
  * Remboursement par l'admin d'une facture « à traiter » : tout ce qui a été reçu et n'est pas affecté.

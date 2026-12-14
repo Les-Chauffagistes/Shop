@@ -33,7 +33,7 @@ type Tracking = { carrier: string; trackingNumber: string; trackingUrl: string }
 const EMPTY_TRACKING: Tracking = { carrier: "", trackingNumber: "", trackingUrl: "" };
 
 /** Clé de regroupement par facture (le suivi est unique par facture) ; machines sans facture : groupe vide. */
-export const invoiceKey = (m: Machine) => m.line?.orderId ?? "";
+const invoiceKey = (m: Machine) => m.line?.orderId ?? "";
 
 /** Machines regroupées par facture, dans l'ordre de première apparition. */
 export function groupByInvoice(machines: Machine[]): { key: string; machines: Machine[] }[] {

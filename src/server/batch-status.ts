@@ -201,9 +201,9 @@ export function inspectionExitBlock(facts: BatchFacts, to: BatchStatus): string 
 }
 
 /** `pause` : mise en pause d'un lot de stock (ni retour arrière, ni annulation, ni action principale). */
-export type TransitionKind = "forward" | "backward" | "cancel" | "pause";
+type TransitionKind = "forward" | "backward" | "cancel" | "pause";
 
-export type TransitionCheck = {
+type TransitionCheck = {
   to: BatchStatus;
   toLabel: string;
   /** Libellé du bouton */

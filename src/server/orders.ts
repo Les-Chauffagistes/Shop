@@ -73,7 +73,7 @@ const orderLineInput = z
     error: "Une ligne reprend une manifestation d'intérêt ou porte des choix, pas les deux",
   });
 
-export const addressFields = z.strictObject({
+const addressFields = z.strictObject({
   fullName: label(120),
   company: optionalText(120).optional(),
   line1: label(200),
@@ -176,7 +176,7 @@ const orderInclude = {
   excess_dismissal: true,
 } satisfies Prisma.OrderInclude;
 
-export type OrderRow = Prisma.OrderGetPayload<{ include: typeof orderInclude }>;
+type OrderRow = Prisma.OrderGetPayload<{ include: typeof orderInclude }>;
 
 type BalanceRow = {
   order_id: string;
@@ -216,9 +216,9 @@ type BalanceRow = {
 };
 
 /** Facture dont tout est payé mais pas acceptée (vue order_payment_balance.full_payment_hold) */
-export type FullPaymentHold = "settling" | "no_room" | "batch_closed";
+type FullPaymentHold = "settling" | "no_room" | "batch_closed";
 
-export type OrderBalance = PaymentBalance & {
+type OrderBalance = PaymentBalance & {
   /** Vente hors chaîne : centimes encaissés, remboursés (envoyés ou non) et décidés mais pas encore rendus */
   receivedCents: bigint;
   refundedCents: bigint;
@@ -521,7 +521,7 @@ export function orderDto(o: OrderRow, b: OrderBalance) {
 export type OrderDto = ReturnType<typeof orderDto>;
 
 /** Factures avec leur solde, au format JSON, dans l'ordre de `rows`. */
-export async function ordersDto(db: Db, rows: OrderRow[]) {
+async function ordersDto(db: Db, rows: OrderRow[]) {
   const balances = await loadBalances(db, rows.map((r) => r.id));
   return rows.map((r) => orderDto(r, balances.get(r.id)!));
 }
@@ -875,13 +875,13 @@ export function assertPendingCancellable(b: OrderBalance) {
 }
 
 /** Qui paie les frais réseau d'un motif de remboursement (refund_cause_fee_payer : source unique, en base). */
-export async function refundFeePayer(tx: Tx, cause: RefundCause): Promise<RefundFeePayer> {
+async function refundFeePayer(tx: Tx, cause: RefundCause): Promise<RefundFeePayer> {
   const [{ payer }] = await tx.$queryRaw<{ payer: RefundFeePayer }[]>`
     SELECT "refund_cause_fee_payer"(${cause}::"refund_cause")::text AS "payer"`;
   return payer;
 }
 
-export type RefundWrite = {
+type RefundWrite = {
   kind: RefundKind;
   /** Motif : fixe qui paie les frais réseau (refund_cause_fee_payer) */
   cause: RefundCause;

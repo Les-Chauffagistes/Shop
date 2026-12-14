@@ -7,7 +7,7 @@ export const REFRESH_TOKEN_COOKIE = "refresh_token";
 const REFRESH_TIMEOUT_MS = 5_000;
 
 /** Cookies posés par auth-service après un rafraîchissement réussi. */
-export type RefreshedSession = {
+type RefreshedSession = {
   /** En-têtes `Set-Cookie` bruts, à renvoyer tels quels au navigateur (domaine, SameSite, Secure…) */
   setCookies: string[];
   /** Nouveau jeton d'accès, pour que la requête en cours soit déjà authentifiée */

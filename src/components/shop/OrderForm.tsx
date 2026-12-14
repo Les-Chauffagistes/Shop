@@ -14,7 +14,7 @@ import { sumCents } from "@/lib/money";
 import { chosenValues, OptionMenus, type OfferedMenu } from "./OptionMenus";
 
 /** Machine souhaitée pendant le sondage, reprise telle quelle (configuration figée). */
-export type WishlistLine = {
+type WishlistLine = {
   id: string;
   items: { optionId: string; optionTitle: string; optionValueId: string; label: string; isDefault: boolean; unitPrice: string }[];
 };

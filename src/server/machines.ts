@@ -57,7 +57,7 @@ const BULK = { timeout: 60_000 } as const;
 
 export const machineNotFound = () => new ApiError(404, "machine_not_found", "Machine introuvable.");
 /** `422 serial_required` : numéro de série obligatoire dès la réception (`details.machineIds` : machines sans numéro). */
-export const serialRequired = (machineIds: readonly string[] = []) =>
+const serialRequired = (machineIds: readonly string[] = []) =>
   new ApiError(
     422,
     "serial_required",
@@ -381,7 +381,7 @@ async function hashboardsOf(db: Db, ids: string[]) {
   return byMachine;
 }
 
-export type MountingItem = { optionValueId: string; option: string; value: string };
+type MountingItem = { optionValueId: string; option: string; value: string };
 
 /** Valeurs d'option à kit de chaque machine (montage déclaré), dans l'ordre des menus. */
 async function mountingsOf(db: Db, ids: string[]) {

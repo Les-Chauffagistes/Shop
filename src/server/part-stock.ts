@@ -24,7 +24,7 @@ const MAX_KITS = 100_000;
 
 // ─── Domaine pur ───
 
-export const PART_ORDER_STATUS_LABELS: Record<PartOrderStatus, string> = {
+const PART_ORDER_STATUS_LABELS: Record<PartOrderStatus, string> = {
   ordering: "Commande en cours",
   awaiting_delivery: "Attente de livraison",
   delivered: "Livré",
@@ -41,7 +41,7 @@ export function canAdvancePartOrder(from: PartOrderStatus, to: PartOrderStatus):
   return PART_ORDER_NEXT[from].includes(to);
 }
 
-export const PART_MOVEMENT_LABELS: Record<PartMovementKind, string> = {
+const PART_MOVEMENT_LABELS: Record<PartMovementKind, string> = {
   reception: "Réception",
   adjustment: "Correction d'inventaire",
   kit_mounted: "Kit monté",
@@ -75,7 +75,7 @@ export const movementInput = z.discriminatedUnion("kind", [
   }),
 ]);
 
-export type MovementInput = z.output<typeof movementInput>;
+type MovementInput = z.output<typeof movementInput>;
 
 /** Quantité signée du journal : entrée > 0, sortie < 0. */
 export function signedQty(input: Pick<MovementInput, "kind" | "quantity">): number {

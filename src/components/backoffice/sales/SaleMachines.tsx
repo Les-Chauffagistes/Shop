@@ -14,7 +14,7 @@ import type { Selection } from "./sale-request";
 export type SaleBatch = Awaited<ReturnType<typeof getPublicBatch>>;
 
 /** Libellé d'un lot dans la liste : nom, statut, disponibles, prix de la machine nue. */
-export const batchLabel = (b: SaleBatch) =>
+const batchLabel = (b: SaleBatch) =>
   `${b.name} · ${b.statusLabel} · ${plural(b.availableQuantity, "disponible", "disponibles")} · ${formatCents(b.resaleUnitPrice)}`;
 
 /**

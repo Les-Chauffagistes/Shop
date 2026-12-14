@@ -13,7 +13,7 @@ z.config(z.locales.fr());
  * `code` est stable (le frontend s'y branche), `message` est en français et affichable.
  * Jamais de stack, de requête SQL, de valeur saisie ni de donnée personnelle.
  */
-export type ErrorBody = {
+type ErrorBody = {
   error: {
     code: string;
     message: string;
@@ -27,7 +27,7 @@ export type ErrorBody = {
  * Données structurées d'une erreur, pour que l'UI les affiche sans analyser le message
  * (ex. `{ "cooldownEndsAt": "2026-10-07T14:35:00.000Z" }`, `{ "machinesLeft": 2 }`).
  */
-export type ErrorDetails = Record<string, JsonValue>;
+type ErrorDetails = Record<string, JsonValue>;
 
 /** Valeur JSON des `details` (listes et objets permis : ex. `refunds` d'un manque de machines). */
 export type JsonValue = string | number | boolean | null | JsonValue[] | { [key: string]: JsonValue };

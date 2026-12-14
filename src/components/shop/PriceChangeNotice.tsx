@@ -44,7 +44,7 @@ export function OutdatedChoiceNotice({
 }
 
 /** Option retirée du lot après avoir été choisie (`optionWithdrawals` de l'API, journal écrit par la base). */
-export type OptionWithdrawal = {
+type OptionWithdrawal = {
   optionId: string;
   optionTitle: string;
   withdrawnValueId: string;
