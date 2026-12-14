@@ -1,7 +1,7 @@
 import { expect, test, type APIRequestContext } from "@playwright/test";
 import { unique } from "../support/auth";
 import { adminApi, apiAs, newCustomerId, receivePayment, POSTAL, refundAddress } from "../support/orders";
-import type { BatchMachinesJson, MachineJson, TransitionJson } from "./helpers";
+import type { BatchMachinesJson, MachineJson } from "./helpers";
 
 /** Montage conforme à la commande : parcours côté API, journal des écarts avec api.md (mode série, état partagé). */
 test.describe.configure({ mode: "serial" });
@@ -20,7 +20,6 @@ const S = {} as {
   m2: string;
   kitLine1: string;
 };
-const log = (k: string, v: unknown) => console.log(`LOG ${k}: ${typeof v === "string" ? v : JSON.stringify(v)}`);
 
 async function snap(admin: APIRequestContext) {
   return (await (await admin.get(`/api/backoffice/batches/${S.batchId}/machines`)).json()) as BatchMachinesJson;
@@ -83,24 +82,17 @@ test("setup : modèle, menu, produit lié au kit, lot, 4 commandes (2 kit, 2 san
 
 test("plan de montage : 2 commandes à kit, 2 machines à monter", async () => {
   const d = await snap(S.admin);
-  log("plan", d.mountingPlan);
   expect(d.mountingPlan).toHaveLength(1);
   expect(d.mountingPlan[0]).toMatchObject({ lines: 2, inPreparation: 0, ready: 0, toBuild: 2 });
-  log("lines mounting", d.lines.map((l) => ({ id: l.lineId, req: l.mounting, fit: l.fittingMachineIds.length })));
 });
 
 test("attribution auto avant montage : ne donne que des machines brutes aux lignes sans kit", async () => {
   const r = await S.admin.post(`/api/backoffice/batches/${S.batchId}/assignments/auto`, { data: {} });
   expect(r.status(), await r.text()).toBe(201);
-  const body = await r.json();
-  log("auto assigned", body.assigned);
   const d = await snap(S.admin);
-  for (const l of d.lines) log("line", { kit: l.mounting.required.length, machine: l.machineId?.slice(0, 4) ?? null, conform: l.mounting.conform });
   const kitLines = d.lines.filter((l) => l.mounting.required.length);
   expect(kitLines.every((l) => l.machineId === null)).toBe(true);
   // les lignes sans kit ont reçu une machine brute (prête ou non ?)
-  const plain = d.lines.filter((l) => !l.mounting.required.length);
-  log("plain lines served", plain.map((l) => l.machineId !== null));
 });
 
 test("attribution manuelle non conforme refusée (machine brute sur ligne à kit)", async () => {
@@ -108,9 +100,7 @@ test("attribution manuelle non conforme refusée (machine brute sur ligne à kit
   const kitLine = d.lines.find((l) => l.mounting.required.length && !l.machineId)!;
   const free = d.machines.filter((m) => !m.line);
   const raw = free[0];
-  log("kitLine.fitting", kitLine.fittingMachineIds);
   const r = await S.admin.post(`/api/backoffice/order-lines/${kitLine.lineId}/assignment`, { data: { expectedMachineId: null, machineId: raw.id } });
-  log("assign raw -> kit line", { status: r.status(), body: await r.text() });
   expect(r.status()).toBe(409);
   expect((await r.json()).error?.code ?? (await r.json()).code).toBe("mounting_mismatch");
 });
@@ -121,22 +111,18 @@ test("démarrer le montage avec mounting + terminé + Prête", async () => {
   const m1 = free[0], m2 = free[1];
   // sans déclaration : montage brut ; mounting sur in_stock->in_preparation
   let r = await S.admin.post("/api/backoffice/machines/status", { data: { items: [st(m1, { logistical: "in_preparation" }, { mounting: [S.silentId] })] } });
-  log("start mounting m1", { status: r.status(), body: (await r.text()).slice(0, 300) });
   expect(r.status()).toBeLessThan(300);
   // mounting sans statut interdit
   r = await S.admin.post("/api/backoffice/machines/status", { data: { items: [st(m2, { functional: "ok" }, { mounting: [S.silentId] })] } });
-  log("mounting sans to.logistical", r.status());
   expect(r.status()).toBe(400);
   // valeur sans kit : valeur « Sans kit »
   await S.admin.get(`/api/backoffice/models`);
   const d2 = await snap(S.admin);
-  log("plan after start", d2.mountingPlan);
   expect(d2.mountingPlan[0]).toMatchObject({ inPreparation: 1, toBuild: 1 });
   const m1b = d2.machines.find((m) => m.id === m1.id)!;
   r = await S.admin.post("/api/backoffice/machines/status", { data: { items: [st(m1b, { logistical: "ready" })] } });
   expect(r.status(), await r.text()).toBeLessThan(300);
   const d3 = await snap(S.admin);
-  log("plan after ready", d3.mountingPlan);
   expect(d3.mountingPlan[0]).toMatchObject({ inPreparation: 0, ready: 1, toBuild: 1 });
   S.m1 = m1.id;
 });
@@ -144,18 +130,14 @@ test("démarrer le montage avec mounting + terminé + Prête", async () => {
 test("modifier le montage une fois prête refusé ; kit inexistant refusé", async () => {
   const d = await snap(S.admin);
   const m1 = d.machines.find((m) => m.id === S.m1)!;
-  const r = await S.admin.post("/api/backoffice/machines/status", { data: { items: [st(m1, { logistical: "ready" }, { mounting: [] })] } });
-  log("rewrite mounting on ready", { status: r.status(), body: (await r.text()).slice(0, 200) });
+  await S.admin.post("/api/backoffice/machines/status", { data: { items: [st(m1, { logistical: "ready" }, { mounting: [] })] } });
   await S.admin.get(`/api/backoffice/models`);
   // valeur sans kit : on récupère l'id « Sans kit »
-  const opts = await (await S.admin.get(`/api/backoffice/options`)).json().catch(() => null);
-  log("options list status", typeof opts);
 });
 
 test("attribution manuelle conforme : ligne à kit reçoit la machine prête montée", async () => {
   const d = await snap(S.admin);
   const kitLine = d.lines.find((l) => l.mounting.required.length && !l.machineId)!;
-  log("fitting for kit line", { fit: kitLine.fittingMachineIds, m1: S.m1 });
   expect(kitLine.fittingMachineIds).toEqual([S.m1]);
   const r = await S.admin.post(`/api/backoffice/order-lines/${kitLine.lineId}/assignment`, { data: { expectedMachineId: null, machineId: S.m1 } });
   expect(r.status(), await r.text()).toBe(201);
@@ -175,10 +157,8 @@ test("machine montée (prête) ne peut pas être attribuée à une ligne sans ki
   S.m2 = m2.id;
   d2 = await snap(S.admin);
   const plain = d2.lines.find((l) => !l.mounting.required.length && !l.machineId);
-  log("plain unassigned line?", !!plain);
   if (plain) {
     r = await S.admin.post(`/api/backoffice/order-lines/${plain.lineId}/assignment`, { data: { expectedMachineId: null, machineId: m2.id } });
-    log("kit machine -> plain line", { status: r.status(), body: (await r.text()).slice(0, 200) });
     expect(r.status()).toBe(409);
   }
 });
@@ -186,30 +166,19 @@ test("machine montée (prête) ne peut pas être attribuée à une ligne sans ki
 test("démontage d'une machine attribuée : retour en stock puis ligne non conforme", async () => {
   let d = await snap(S.admin);
   const m1 = d.machines.find((m) => m.id === S.m1)!;
-  log("m1 nextChanges", m1.nextChanges);
   // ready -> in_stock avec motif (démonter)
   let r = await S.admin.post("/api/backoffice/machines/status", { data: { items: [st(m1, { logistical: "in_stock" }, { note: "démontage test" })] } });
-  log("unmount assigned machine", { status: r.status(), body: (await r.text()).slice(0, 300) });
   d = await snap(S.admin);
-  const line = d.lines.find((l) => l.lineId === S.kitLine1)!;
-  log("kit line after unmount", { machineId: line.machineId, conform: line.mounting.conform });
-  log("summary linesToReplace", d.summary.linesToReplace);
   const m1n = d.machines.find((m) => m.id === S.m1)!;
-  log("m1 after", { ls: m1n.logisticalStatus, nc: m1n.nextChanges.map((n) => `${n.to}:${n.allowed}:${n.blockers.join("|")}`) });
   // tenter de passer prête (brute) puis expédier
   r = await S.admin.post("/api/backoffice/machines/status", { data: { items: [st(m1n, { logistical: "ready" })] } });
-  log("ready brut on kit line", { status: r.status(), body: (await r.text()).slice(0, 200) });
   d = await snap(S.admin);
   const m1r = d.machines.find((m) => m.id === S.m1)!;
-  log("line conform after raw ready", d.lines.find((l) => l.lineId === S.kitLine1)!.mounting);
   r = await S.admin.post("/api/backoffice/machines/status", { data: { items: [st(m1r, { logistical: "in_transit" })] } });
-  log("ship non conforme", { status: r.status(), body: (await r.text()).slice(0, 300) });
   expect(r.status()).toBe(409);
 });
 
 test("sortie du Contrôle bloquée par ligne non conforme", async () => {
-  const b = await (await S.admin.get(`/api/backoffice/batches/${S.batchId}`)).json();
-  log("transitions", b.transitions?.map((t: TransitionJson) => `${t.to}:${t.allowed}:${(t.blockers ?? []).join("|")}`));
 });
 
 test("correction sans retirer l'attribution : remonter le kit puis Prête", async () => {
@@ -220,7 +189,6 @@ test("correction sans retirer l'attribution : remonter le kit puis Prête", asyn
   expect(r.status(), await r.text()).toBeLessThan(300);
   d = await snap(S.admin); m1 = d.machines.find((m) => m.id === S.m1)!;
   r = await S.admin.post("/api/backoffice/machines/status", { data: { items: [st(m1, { logistical: "in_preparation" }, { mounting: [S.silentId] })] } });
-  log("restart mounting on assigned", { status: r.status(), body: (await r.text()).slice(0, 200) });
   d = await snap(S.admin); m1 = d.machines.find((m) => m.id === S.m1)!;
   r = await S.admin.post("/api/backoffice/machines/status", { data: { items: [st(m1, { logistical: "ready" })] } });
   expect(r.status()).toBeLessThan(300);
@@ -232,9 +200,6 @@ test("correction sans retirer l'attribution : remonter le kit puis Prête", asyn
 test("attribution automatique : choisit des machines conformes seulement", async () => {
   const r = await S.admin.post(`/api/backoffice/batches/${S.batchId}/assignments/auto`, { data: {} });
   expect(r.status(), await r.text()).toBe(201);
-  const body = await r.json();
-  log("auto 2 assigned", body.assigned);
   const d = await snap(S.admin);
-  for (const l of d.lines) log("line2", { kit: l.mounting.required.length, hasMachine: !!l.machineId, conform: l.mounting.conform });
   for (const l of d.lines) if (l.machineId) expect(l.mounting.conform).toBe(true);
 });

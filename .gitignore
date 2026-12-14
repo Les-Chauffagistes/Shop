@@ -50,3 +50,4 @@ next-env.d.ts
 docs/reviews/
 e2e/customer/
 e2e/logistician/
+e2e/.results-*/
