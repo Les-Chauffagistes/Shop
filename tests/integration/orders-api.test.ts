@@ -385,7 +385,7 @@ describe("paiement (point d'entrée interne)", () => {
     const alice = await customer(ALICE);
     const placedId = await placeOrder({ catalog, batchId, customer: alice, expiredMinutesAgo: 60 });
     const row = await prisma.order.findUniqueOrThrow({ where: { id: placedId } });
-    expect((await seen(row.payment_address!, row.expected_sats)).body).toEqual({ extended: false });
+    expect((await seen(row.payment_address!, row.expected_sats!)).body).toEqual({ extended: false });
     expect((await prisma.order.findUniqueOrThrow({ where: { id: placedId } })).payment_seen_at).toBeNull();
   });
 
