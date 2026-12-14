@@ -217,7 +217,7 @@ function NewOptionForm({ modelId, parts, onDone }: Readonly<{ modelId: string; p
 
       {kind === "choice" ? (
         <fieldset style={{ border: 0 }}>
-          <legend className="bo-label" style={{ marginBottom: 8 }}>
+          <legend className="bo-label mb-8">
             Valeurs
           </legend>
           <table className="bo-table">
@@ -288,18 +288,17 @@ function NewOptionForm({ modelId, parts, onDone }: Readonly<{ modelId: string; p
           </table>
           <button
             type="button"
-            className="bo-btn bo-btn-secondary bo-btn-sm"
-            style={{ marginTop: 8 }}
+            className="bo-btn bo-btn-secondary bo-btn-sm mt-8"
             onClick={() => setValues([...values, { label: "", price: "" }])}
           >
             Ajouter une valeur
           </button>
           {labelTaken && (
-            <p className="bo-field-error" id={`${id}-labels-error`} style={{ marginTop: 8 }}>
+            <p className="bo-field-error mt-8" id={`${id}-labels-error`}>
               {labelTaken}
             </p>
           )}
-          <p className="bo-hint" style={{ marginTop: 8 }}>
+          <p className="bo-hint mt-8">
             La valeur par défaut est gratuite (0 €) : c&apos;est la machine sans option. Les produits à monter
             s&apos;associent ensuite, valeur par valeur.
           </p>
@@ -401,7 +400,7 @@ function OptionCard({ option, parts }: Readonly<{ option: OptionDto; parts: Part
   return (
     <article className="bo-option" aria-labelledby={headingId}>
       {editing ? (
-        <form className="bo-form" onSubmit={saveOption} style={{ marginBottom: 16 }}>
+        <form className="bo-form mb-16" onSubmit={saveOption}>
           <div className="bo-fields">
             <Field label="Titre" error={titleError ?? titleTaken}>
               {(p) => (
@@ -578,7 +577,7 @@ function OptionCard({ option, parts }: Readonly<{ option: OptionDto; parts: Part
         (adding ? (
           <ValueForm option={option} parts={parts} onDone={() => setAdding(false)} />
         ) : (
-          <button type="button" className="bo-btn bo-btn-secondary bo-btn-sm" style={{ marginTop: 12 }} onClick={() => setAdding(true)}>
+          <button type="button" className="bo-btn bo-btn-secondary bo-btn-sm mt-12" onClick={() => setAdding(true)}>
             Ajouter une valeur
           </button>
         ))}
@@ -703,7 +702,7 @@ function ValueForm({
         <div className="bo-field-wide">
           <PartsPicker idPrefix={id} value={links} parts={parts} onChange={setLinks} />
           {kitRequired && (
-            <div className="bo-alert bo-alert-error" role="alert" data-testid="kit-required" style={{ marginTop: 8 }}>
+            <div className="bo-alert bo-alert-error mt-8" role="alert" data-testid="kit-required">
               <p>
                 <strong>Produits du kit à garder.</strong> {kitRequired}
               </p>

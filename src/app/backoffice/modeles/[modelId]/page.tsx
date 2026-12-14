@@ -39,14 +39,14 @@ export default async function ModelPage({ params, searchParams }: PageProps<"/ba
         </Link>
       </div>
       {fromBatch && (
-        <div className="bo-alert bo-alert-success" role="status" style={{ marginBottom: 20 }}>
+        <div className="bo-alert bo-alert-success mb-20" role="status">
           Modèle créé. Ajoutez ses menus d&apos;options si besoin, puis{" "}
           <Link href={`/backoffice/lots/nouveau?modele=${model.id}`}>reprenez la création du lot</Link>.
         </div>
       )}
       <div className="bo-stack">
         <section className="bo-card" aria-labelledby="model-title">
-          <h2 id="model-title" style={{ marginBottom: 16 }}>
+          <h2 id="model-title" className="mb-16">
             Caractéristiques
           </h2>
           <ModelForm key={`${model.name}-${model.hashrate}-${model.hashboardQtt}-${model.description}`} model={model} usage={usage} />

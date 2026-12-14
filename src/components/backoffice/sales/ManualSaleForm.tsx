@@ -227,14 +227,14 @@ export function ManualSaleForm({
         <div ref={alertRef} tabIndex={-1} className="shop-alert-focus">
           <ErrorAlert failure={failure}>
             {blocked && (
-              <div className="bo-actions" style={{ marginTop: 8 }}>
+              <div className="bo-actions mt-8">
                 <button type="button" className="bo-btn bo-btn-primary bo-btn-sm" disabled={pending} onClick={releaseAndRetry}>
                   {pending ? "En cours…" : "Lever le blocage et valider la vente"}
                 </button>
               </div>
             )}
             {pendingOrderId && (
-              <p style={{ marginTop: 6 }}>
+              <p className="mt-6">
                 <Link href={`/backoffice/factures/${pendingOrderId}`}>Ouvrir la facture en attente</Link>
               </p>
             )}

@@ -58,7 +58,7 @@ export function BatchMachinesPanel({
             </div>
           ))}
         </dl>
-        <div className={`bo-alert ${todo.length > 0 ? "bo-alert-info" : "bo-alert-success"}`} style={{ marginTop: 12 }}>
+        <div className={`bo-alert ${todo.length > 0 ? "bo-alert-info" : "bo-alert-success"} mt-12`}>
           {todo.length > 0 ? (
             <>
               <strong>À faire</strong>

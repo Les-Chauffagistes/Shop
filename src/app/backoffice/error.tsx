@@ -30,13 +30,13 @@ export default function BackofficeError({
         pas perdues. Réessayez dans quelques instants ; si le problème persiste, prévenez la personne qui gère
         l&apos;hébergement de la boutique.
       </p>
-      <div className="bo-actions" style={{ justifyContent: "center" }}>
+      <div className="bo-actions justify-center">
         <button type="button" className="bo-btn bo-btn-primary" onClick={() => retry()}>
           Réessayer
         </button>
       </div>
       {error.digest && (
-        <p className="bo-hint" style={{ marginTop: 24 }}>
+        <p className="bo-hint mt-24">
           Référence de l&apos;incident : {error.digest}
         </p>
       )}

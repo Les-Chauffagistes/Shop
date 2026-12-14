@@ -88,7 +88,7 @@ export function RefundsToSend({ items }: Readonly<{ items: ToSend[] }>) {
         cellRenderer: (p: ICellRendererParams<ToSend>) => (
           <span style={{ display: "grid", lineHeight: 1.3 }}>
             <strong className="bo-num">{amountText(p.data!)}</strong>
-            <span className="bo-muted bo-num" style={{ fontSize: 12.5 }}>
+            <span className="bo-muted bo-num fs-125">
               {p.data!.method === "offchain" ? "à rendre au client" : formatBtc(p.data!.amountSats)}
             </span>
           </span>
@@ -118,7 +118,7 @@ export function RefundsToSend({ items }: Readonly<{ items: ToSend[] }>) {
           <span style={{ display: "grid" }}>
             <span>{p.data!.causeLabel}</span>
             {p.data!.method === "bitcoin" && (
-              <span className="bo-muted" style={{ fontSize: 12.5 }}>
+              <span className="bo-muted fs-125">
                 Frais {formatSats(p.data!.networkFeeSats)}, {feePayerLabel(p.data!.networkFeePayer)}
               </span>
             )}
@@ -134,7 +134,7 @@ export function RefundsToSend({ items }: Readonly<{ items: ToSend[] }>) {
         cellRenderer: (p: ICellRendererParams<ToSend>) => (
           <span style={{ display: "grid", lineHeight: 1.3 }}>
             <Link href={`/backoffice/factures/${p.data!.orderId}`}>{p.data!.batch.name}</Link>
-            <span className="bo-muted" style={{ fontSize: 12.5 }}>
+            <span className="bo-muted fs-125">
               {customerTitle(p.data!.user.authUserId)}
             </span>
             <ContactEmails contactEmail={p.data!.contactEmail} profileEmail={p.data!.profileEmail} compact />

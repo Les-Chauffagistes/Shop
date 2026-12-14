@@ -631,7 +631,7 @@ export function BatchForm({
           <legend className="bo-label" style={{ fontSize: 16, marginBottom: 4 }}>
             Options d&apos;achat pour ce lot
           </legend>
-          <p className="bo-hint" style={{ marginBottom: 12 }}>
+          <p className="bo-hint mb-12">
             Décochez une valeur pour la retirer de ce lot. Un prix vide reprend le prix du catalogue ; une quantité vide est
             illimitée. La valeur par défaut d&apos;un menu est toujours proposée et gratuite. Un menu masqué n&apos;est pas
             présenté au client : sa valeur par défaut s&apos;applique d&apos;office.
@@ -764,7 +764,7 @@ function OptionsRefusal({ message }: Readonly<{ message: string }>) {
     ref.current?.scrollIntoView({ block: "center" });
   }, [message]);
   return (
-    <div ref={ref} className="bo-alert bo-alert-error" role="alert" style={{ marginBottom: 12 }}>
+    <div ref={ref} className="bo-alert bo-alert-error mb-12" role="alert">
       {message}
     </div>
   );
@@ -951,7 +951,7 @@ function OptionSettings({
                 {defaultValue ? <>la valeur par défaut « {defaultValue.label} » (gratuite) s&apos;applique d&apos;office.</> : "aucune valeur ne s'applique."}
               </p>
               {resetWarning && (
-                <p className="bo-alert bo-alert-warning" role="note" style={{ marginTop: 8 }}>
+                <p className="bo-alert bo-alert-warning mt-8" role="note">
                   {plural(choices, "client a fait un choix", "choix de clients ont été faits")} dans ce menu : à
                   l&apos;enregistrement, {choices > 1 ? "ils seront ramenés" : "il sera ramené"} à la valeur par défaut.
                 </p>
@@ -981,7 +981,7 @@ function OptionSettings({
                       return (
                         <tr key={v.id}>
                           <td>
-                            <span className="bo-muted" style={{ fontSize: 12.5 }}>
+                            <span className="bo-muted fs-125">
                               Non
                             </span>
                           </td>

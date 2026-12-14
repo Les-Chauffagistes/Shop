@@ -33,7 +33,7 @@ export default async function PartStockPage({ params }: PageProps<"/backoffice/p
         </div>
       )}
 
-      <section aria-labelledby="stock-figures" style={{ marginBottom: 24 }}>
+      <section aria-labelledby="stock-figures" className="mb-24">
         <h2 id="stock-figures" className="bo-visually-hidden">
           Chiffres du stock
         </h2>
@@ -69,7 +69,7 @@ export default async function PartStockPage({ params }: PageProps<"/backoffice/p
             </dd>
           </div>
         </dl>
-        <p className="bo-hint" style={{ marginTop: 10 }}>
+        <p className="bo-hint mt-10">
           Demande ferme : machines payées et factures en attente non expirées des lots qui n&apos;ont pas encore monté leurs
           kits. La demande potentielle (manifestations d&apos;intérêt des lots au sondage) est affichée à part, hors pression.
         </p>

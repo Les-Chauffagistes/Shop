@@ -16,7 +16,7 @@ export function TransferHistory({ title, transfers }: Readonly<{ title: string; 
   if (transfers.length === 0) return null;
   return (
     <section className="bo-card" aria-label={title}>
-      <h2 style={{ marginBottom: 16 }}>{title}</h2>
+      <h2 className="mb-16">{title}</h2>
       <div className="bo-table-scroll">
         <table className="bo-table">
           <thead>

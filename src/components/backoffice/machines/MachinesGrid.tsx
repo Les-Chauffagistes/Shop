@@ -62,7 +62,7 @@ function LineCell({ data: m }: Readonly<Cell>) {
     return (
       <span style={{ display: "grid", lineHeight: 1.35 }}>
         <Link href={`/backoffice/factures/${m.line.orderId}`}>Machine {m.line.position} de la facture</Link>
-        <span className="bo-muted" style={{ fontSize: 12.5 }}>
+        <span className="bo-muted fs-125">
           {m.line.customer.contactEmail ?? customerName(m.line.customer.authUserId)}
         </span>
       </span>

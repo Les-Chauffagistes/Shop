@@ -7,7 +7,7 @@ export default function ShopNotFound() {
       <p className="bo-code">PAGE INTROUVABLE</p>
       <h1>Cette page n&apos;existe pas</h1>
       <p>Elle a peut-être été retirée, ou le lien est incomplet.</p>
-      <div className="bo-actions" style={{ justifyContent: "center" }}>
+      <div className="bo-actions justify-center">
         <Link className="bo-btn bo-btn-primary" href="/">
           Voir les lots disponibles
         </Link>

@@ -44,7 +44,7 @@ export default async function ManualSalePage({ searchParams }: PageProps<"/backo
         </div>
       </div>
       {lot !== null && asked === null && batches.length > 0 && (
-        <p className="bo-alert bo-alert-warning" role="status" style={{ marginBottom: 20 }}>
+        <p className="bo-alert bo-alert-warning mb-20" role="status">
           Ce lot n&apos;accepte pas de vente pour le moment : choisissez-en un autre.
         </p>
       )}

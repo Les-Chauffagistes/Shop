@@ -28,7 +28,7 @@ export default async function AttentionPage() {
         </div>
       ) : (
         <>
-          <p className="bo-muted" style={{ marginBottom: 12 }} role="status">
+          <p className="bo-muted mb-12" role="status">
             {items.length} facture{items.length > 1 ? "s" : ""} à traiter · Entrée ou clic pour ouvrir
           </p>
           <AttentionGrid items={items} />

@@ -50,12 +50,12 @@ export function AttentionGrid({ items }: Readonly<{ items: AttentionItem[] }>) {
           <span style={{ display: "grid", gap: 4, justifyItems: "start" }}>
             <OrderStatusBadge status={p.data!.status} label={p.data!.statusLabel} />
             {p.data!.channel === "manual" && (
-              <span className="bo-muted" style={{ fontSize: 12.5 }}>
+              <span className="bo-muted fs-125">
                 {CHANNEL_LABELS.manual}
               </span>
             )}
             {p.data!.cancelReason && (
-              <span className="bo-muted" style={{ fontSize: 12.5 }}>
+              <span className="bo-muted fs-125">
                 {CANCEL_REASONS[p.data!.cancelReason] ?? p.data!.cancelReason}
               </span>
             )}
@@ -72,7 +72,7 @@ export function AttentionGrid({ items }: Readonly<{ items: AttentionItem[] }>) {
         cellStyle: { lineHeight: "1.35", paddingTop: "8px", paddingBottom: "8px" },
         valueGetter: (p) => `${customerTitle(p.data?.user.authUserId ?? "")} ${p.data?.contactEmail ?? p.data?.profileEmail ?? ""}`,
         cellRenderer: (p: ICellRendererParams<AttentionItem>) => (
-          <span style={{ display: "grid", gap: 2, lineHeight: 1.35 }}>
+          <span className="grid-tight">
             <span>{customerTitle(p.data!.user.authUserId)}</span>
             <ContactEmails contactEmail={p.data!.contactEmail} profileEmail={p.data!.profileEmail} compact />
           </span>
@@ -126,7 +126,7 @@ export function AttentionGrid({ items }: Readonly<{ items: AttentionItem[] }>) {
           return (
             <span style={{ display: "grid" }}>
               <span>{received}</span>
-              <span className="bo-muted" style={{ fontSize: 12.5 }}>
+              <span className="bo-muted fs-125">
                 sur {expected}
               </span>
             </span>
@@ -195,7 +195,7 @@ export function BatchOrdersGrid({ items }: Readonly<{ items: BatchOrder[] }>) {
         cellStyle: { lineHeight: "1.35", paddingTop: "8px", paddingBottom: "8px" },
         valueGetter: (p) => `${customerTitle(p.data?.user.authUserId ?? "")} ${p.data?.contactEmail ?? p.data?.profileEmail ?? ""}`,
         cellRenderer: (p: ICellRendererParams<BatchOrder>) => (
-          <span style={{ display: "grid", gap: 2, lineHeight: 1.35 }}>
+          <span className="grid-tight">
             <span>{customerTitle(p.data!.user.authUserId)}</span>
             <ContactEmails contactEmail={p.data!.contactEmail} profileEmail={p.data!.profileEmail} compact />
           </span>

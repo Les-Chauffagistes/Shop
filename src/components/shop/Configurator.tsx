@@ -196,7 +196,7 @@ export function Configurator(props: Props) {
         <div ref={alertRef} tabIndex={-1} className="shop-alert-focus">
           <ErrorAlert failure={failure}>
             {failure.code === "option_not_offered" && (
-              <p style={{ marginTop: 6 }}>Les options proposées ont été mises à jour : vérifiez votre configuration.</p>
+              <p className="mt-6">Les options proposées ont été mises à jour : vérifiez votre configuration.</p>
             )}
             {closed && <div className="bo-actions">{backLink}</div>}
           </ErrorAlert>
@@ -206,7 +206,7 @@ export function Configurator(props: Props) {
       {created !== null && (
         <div ref={successRef} tabIndex={-1} className="bo-alert bo-alert-success shop-alert-focus" role="status">
           <strong>C&apos;est noté : votre intérêt pour {machines(created)} est enregistré.</strong>
-          <p style={{ marginTop: 4 }}>
+          <p className="mt-4">
             Vous serez prioritaire à l&apos;ouverture des précommandes. <Link href="/mes-interets">Voir mes intérêts</Link>
           </p>
         </div>

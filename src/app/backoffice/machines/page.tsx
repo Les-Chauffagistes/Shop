@@ -63,7 +63,7 @@ export default async function MachinesPage({ searchParams }: PageProps<"/backoff
       )}
       {result && result.total > 0 && (
         <>
-          <p className="bo-muted" role="status" style={{ marginBottom: 12 }}>
+          <p className="bo-muted mb-12" role="status">
             {result.total > result.items.length
               ? `${result.items.length} premières machines sur ${result.total} : précisez la recherche.`
               : `${result.total} machines trouvées.`}

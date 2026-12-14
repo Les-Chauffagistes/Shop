@@ -21,7 +21,7 @@ export default function ShopError({ error, retry }: Readonly<{ error: Error & { 
         Impossible d&apos;afficher cette page
       </h1>
       <p>La boutique ne répond pas pour le moment. Réessayez dans quelques instants.</p>
-      <div className="bo-actions" style={{ justifyContent: "center" }}>
+      <div className="bo-actions justify-center">
         <button type="button" className="bo-btn bo-btn-primary" onClick={() => retry()}>
           Réessayer
         </button>
@@ -30,7 +30,7 @@ export default function ShopError({ error, retry }: Readonly<{ error: Error & { 
         </Link>
       </div>
       {error.digest && (
-        <p className="bo-hint" style={{ marginTop: 24 }}>
+        <p className="bo-hint mt-24">
           Référence de l&apos;incident : {error.digest}
         </p>
       )}

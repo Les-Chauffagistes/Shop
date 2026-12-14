@@ -186,7 +186,7 @@ export function AcceptOrder({ orderId }: Readonly<{ orderId: string }>) {
         </button>
       </div>
       <FocusedError failure={failure}>
-        {until && <p style={{ marginTop: 6 }}>Réservation en cours jusqu&apos;au {formatDateTime(until)}.</p>}
+        {until && <p className="mt-6">Réservation en cours jusqu&apos;au {formatDateTime(until)}.</p>}
       </FocusedError>
     </div>
   );
@@ -334,7 +334,7 @@ export function DismissExcess({
         </Field>
         <FocusedError failure={failure}>
           {failure?.code === "excess_above_network_fee" && failedUnsettled && failedFee && (
-            <p style={{ marginTop: 6 }}>
+            <p className="mt-6">
               Non affecté : {formatSats(failedUnsettled)} ; frais estimés : {formatSats(failedFee)}. Remboursez plutôt.
             </p>
           )}

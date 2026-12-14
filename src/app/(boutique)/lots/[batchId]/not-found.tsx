@@ -10,7 +10,7 @@ export default function BatchNotFound() {
         Il n&apos;existe pas, est en pause (machines en stock momentanément indisponibles) ou n&apos;est plus proposé dans la
         boutique. Les lots disponibles sont listés sur l&apos;accueil ; vos commandes restent dans « Mes commandes ».
       </p>
-      <div className="bo-actions" style={{ justifyContent: "center" }}>
+      <div className="bo-actions justify-center">
         <Link className="bo-btn bo-btn-primary" href="/">
           Voir les lots disponibles
         </Link>

@@ -45,7 +45,7 @@ function Progress({ batch }: Readonly<{ batch: BatchDetail }>) {
   const last = batch.history.at(-1);
   if (batch.status === "cancelled") {
     return (
-      <div className="bo-alert bo-alert-error" style={{ marginBottom: 24 }}>
+      <div className="bo-alert bo-alert-error mb-24">
         Ce lot est annulé{last?.note ? <> : « {last.note} »</> : "."}
       </div>
     );
@@ -93,7 +93,7 @@ async function LotTab({ batch }: Readonly<{ batch: BatchDetail }>) {
         parts={parts}
       />
       <section aria-labelledby="factures-titre" id="factures">
-        <h2 id="factures-titre" style={{ marginBottom: 12 }}>
+        <h2 id="factures-titre" className="mb-12">
           Factures du lot
         </h2>
         {orders.length === 0 ? (
@@ -139,7 +139,7 @@ export default async function BatchPage({ params, searchParams }: PageProps<"/ba
               </>
             )}
           </nav>
-          <h1 style={{ display: "flex", alignItems: "center", gap: 14, flexWrap: "wrap" }}>
+          <h1 className="row-wrap">
             {batch.name} <StatusBadge status={batch.status} label={batch.statusLabel} />
           </h1>
           <p>
@@ -155,14 +155,14 @@ export default async function BatchPage({ params, searchParams }: PageProps<"/ba
         )}
       </div>
       {sp.existant === "1" && (
-        <p className="bo-alert bo-alert-info" role="status" style={{ marginBottom: 20 }}>
+        <p className="bo-alert bo-alert-info mb-20" role="status">
           Ce modèle a déjà son lot de stock (un seul par modèle) : le voici.
         </p>
       )}
 
       <Progress batch={batch} />
 
-      <nav className="bo-chips" aria-label="Onglets du lot" style={{ marginBottom: 20 }}>
+      <nav className="bo-chips mb-20" aria-label="Onglets du lot">
         <Link className="bo-chip" href={base} aria-current={tab === "lot" ? "page" : undefined}>
           Lot
         </Link>

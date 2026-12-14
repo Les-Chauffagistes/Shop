@@ -178,7 +178,7 @@ const BLOCKER_KINDS: Record<ApiBlocker["kind"], string> = {
 function BlockerList({ blockers }: Readonly<{ blockers: ApiBlocker[] }>) {
   return (
     <>
-      <p style={{ marginTop: 6 }}>Ce qui l&apos;empêche :</p>
+      <p className="mt-6">Ce qui l&apos;empêche :</p>
       <ul>
         {blockers.map((b) => (
           <li key={`${b.kind}-${b.id}`}>
@@ -220,7 +220,7 @@ export function ErrorAlert({ failure, children }: Readonly<{ failure: ApiFailure
       )}
       {failure.blockers.length > 0 && <BlockerList blockers={failure.blockers} />}
       {failure.code === "machine_shortage_reserved" && (
-        <p style={{ marginTop: 6 }}>
+        <p className="mt-6">
           Une facture en attente déjà partiellement payée occupe la dernière place : elle ne peut pas être annulée. Rien n&apos;a
           été modifié. Attendez la fin de sa réservation (30 minutes au plus), puis recommencez.
         </p>

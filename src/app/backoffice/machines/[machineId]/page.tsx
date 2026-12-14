@@ -123,7 +123,7 @@ export default async function MachinePage({ params }: PageProps<"/backoffice/mac
             <Link href="/backoffice/machines">Machines</Link> ›{" "}
             <Link href={`/backoffice/lots/${machine.batch.id}?onglet=machines`}>{machine.batch.name}</Link>
           </nav>
-          <h1 style={{ display: "flex", alignItems: "center", gap: 14, flexWrap: "wrap" }}>
+          <h1 className="row-wrap">
             <span className="bo-mono">{machineName(machine)}</span>
             <span className="bo-badge bo-badge-logistics">{machine.logisticalLabel}</span>
             <FunctionalBadge machine={machine} />
@@ -155,7 +155,7 @@ export default async function MachinePage({ params }: PageProps<"/backoffice/mac
             </div>
           )}
           <section className="bo-card" aria-labelledby="ou">
-            <h2 id="ou" style={{ marginBottom: 16 }}>
+            <h2 id="ou" className="mb-16">
               Situation
             </h2>
             <Facts
@@ -203,18 +203,18 @@ export default async function MachinePage({ params }: PageProps<"/backoffice/mac
                 ["Livrée le", date(machine.deliveredAt)],
               ]}
             />
-            {machine.note && <p className="bo-alert bo-alert-info" style={{ marginTop: 12 }}>{machine.note}</p>}
+            {machine.note && <p className="bo-alert bo-alert-info mt-12">{machine.note}</p>}
           </section>
 
           <section className="bo-card" aria-labelledby="envoi">
-            <h2 id="envoi" style={{ marginBottom: 16 }}>
+            <h2 id="envoi" className="mb-16">
               Envoi de la facture
             </h2>
             <ShipmentInfo shipment={machine.shipment} shared />
           </section>
 
           <section className="bo-card" aria-labelledby="hashboards">
-            <h2 id="hashboards" style={{ marginBottom: 16 }}>
+            <h2 id="hashboards" className="mb-16">
               Hashboards
             </h2>
             <div className="bo-table-scroll">
@@ -243,21 +243,21 @@ export default async function MachinePage({ params }: PageProps<"/backoffice/mac
           </section>
 
           <section className="bo-card" aria-labelledby="saisie">
-            <h2 id="saisie" style={{ marginBottom: 16 }}>
+            <h2 id="saisie" className="mb-16">
               Numéros et suivi
             </h2>
             <MachineEditForm machine={machine} />
           </section>
 
           <section className="bo-card" aria-labelledby="journal">
-            <h2 id="journal" style={{ marginBottom: 16 }}>
+            <h2 id="journal" className="mb-16">
               Journal des statuts
             </h2>
             {machine.statusChanges.length === 0 ? <p className="bo-muted">Aucun changement : machine attendue.</p> : <StatusLog machine={machine} />}
           </section>
 
           <section className="bo-card" aria-labelledby="mouvements">
-            <h2 id="mouvements" style={{ marginBottom: 16 }}>
+            <h2 id="mouvements" className="mb-16">
               Attributions et transferts
             </h2>
             <MovesLog machine={machine} />

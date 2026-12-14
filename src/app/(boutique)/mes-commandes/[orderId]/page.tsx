@@ -230,7 +230,7 @@ export default async function OrderPage({ params, searchParams }: PageProps<"/me
                   : "Aucun paiement n'a été reçu dans les 30 minutes : les machines ont été libérées. N'envoyez rien à l'adresse de cette facture."}
               </p>
               {order.batch.acceptsOrders && (
-                <div className="bo-actions" style={{ marginTop: 12 }}>
+                <div className="bo-actions mt-12">
                   <Link className="bo-btn bo-btn-primary" href={`/lots/${order.batch.id}/commander`}>
                     Commander à nouveau
                   </Link>

@@ -24,7 +24,7 @@ export default async function ProfilePage({ searchParams }: PageProps<"/profil">
         </p>
       </div>
       <section className="bo-card shop-narrow" aria-labelledby="email">
-        <h2 id="email" style={{ marginBottom: 12 }}>
+        <h2 id="email" className="mb-12">
           E-mail de contact
         </h2>
         {profile.email === null && (

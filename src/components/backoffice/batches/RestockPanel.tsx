@@ -96,7 +96,7 @@ export function RestockPanel({ batchId, restocks }: Readonly<{ batchId: string; 
       </form>
 
       {restocks.length > 0 && (
-        <div className="bo-table-scroll" style={{ marginTop: 20 }}>
+        <div className="bo-table-scroll mt-20">
           <table className="bo-table">
             <caption className="bo-visually-hidden">Réassorts du lot, du plus récent au plus ancien</caption>
             <thead>

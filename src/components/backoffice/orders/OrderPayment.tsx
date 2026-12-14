@@ -26,12 +26,12 @@ export function OrderPayment({ order }: Readonly<{ order: AdminOrder }>) {
     return (
       <section className="bo-card" aria-labelledby="paiement">
         <h2 id="paiement">Paiement hors chaîne</h2>
-        <dl className="bo-stats" style={{ marginTop: 12 }}>
+        <dl className="bo-stats mt-12">
           <Stat label="Total" value={formatCents(order.totalAmount)} />
           <Stat label="Encaissé" value={formatCents(p.receivedCents)} />
           <Stat label="Remboursé (rendu ou à rendre)" value={formatCents(p.refundedCents)} />
         </dl>
-        <div style={{ marginTop: 16 }}>
+        <div className="mt-16">
           <PaymentList payments={order.payments} admin />
         </div>
       </section>
@@ -40,7 +40,7 @@ export function OrderPayment({ order }: Readonly<{ order: AdminOrder }>) {
   return (
     <section className="bo-card" aria-labelledby="paiement">
       <h2 id="paiement">Paiement</h2>
-      <dl className="bo-stats" style={{ marginTop: 12 }}>
+      <dl className="bo-stats mt-12">
         <Stat label="Attendu" value={formatSats(p.expectedSats)} />
         <Stat label="Reçu" value={formatSats(p.receivedSats)} />
         <Stat label="Non affecté" value={formatSats(order.unsettledSats)} />
@@ -53,15 +53,15 @@ export function OrderPayment({ order }: Readonly<{ order: AdminOrder }>) {
         )}
       </dl>
       {p.fullPaymentHold && (
-        <p className="bo-alert bo-alert-warning" style={{ marginTop: 12 }}>
+        <p className="bo-alert bo-alert-warning mt-12">
           {FULL_PAYMENT_HOLDS[p.fullPaymentHold]}
         </p>
       )}
-      <p className="bo-hint" style={{ marginTop: 10 }}>
+      <p className="bo-hint mt-10">
         Adresse de paiement <span className="bo-mono">{p.address}</span> · réservation jusqu&apos;au {formatDateTime(order.expiresAt)}
         {order.abandonedAt && <> · abandon compté le {formatDateTime(order.abandonedAt)}</>}
       </p>
-      <div style={{ marginTop: 16 }}>
+      <div className="mt-16">
         <PaymentList payments={order.payments} />
       </div>
     </section>

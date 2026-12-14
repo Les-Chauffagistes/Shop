@@ -115,7 +115,7 @@ export function PartStockJournal({
         <h2 id={`${id}-title`} style={{ marginBottom: 4 }}>
           Mouvement de stock
         </h2>
-        <p className="bo-hint" style={{ marginBottom: 16 }}>
+        <p className="bo-hint mb-16">
           Réassort hors commande de lot, ou correction après inventaire. Les réceptions de commandes de lot et les kits
           montés se saisissent depuis la fiche du lot.
         </p>

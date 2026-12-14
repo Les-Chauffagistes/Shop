@@ -72,7 +72,7 @@ export function BatchesGrid({ batches, total }: Readonly<{ batches: BatchSummary
         cellRenderer: (p: ICellRendererParams<BatchSummary>) => (
           <span style={{ display: "flex", flexDirection: "column", lineHeight: 1.3 }}>
             <Link href={`/backoffice/lots/${p.data!.id}`}>{p.value}</Link>
-            <span className="bo-muted" style={{ fontSize: 12.5 }}>
+            <span className="bo-muted fs-125">
               {p.data!.model.name}
             </span>
           </span>
@@ -138,7 +138,7 @@ export function BatchesGrid({ batches, total }: Readonly<{ batches: BatchSummary
                 </Link>
               )}
               {c.blockedUsers > 0 && (
-                <Link href={`/backoffice/blocages?lot=${p.data!.id}`} style={{ fontSize: 12.5 }}>
+                <Link href={`/backoffice/blocages?lot=${p.data!.id}`} className="fs-125">
                   {c.blockedUsers} bloqué{c.blockedUsers > 1 ? "s" : ""}
                 </Link>
               )}

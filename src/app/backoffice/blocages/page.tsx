@@ -25,7 +25,7 @@ export default async function BlocksPage({ searchParams }: PageProps<"/backoffic
         </div>
       </div>
       {batchId && (
-        <p style={{ marginBottom: 12 }}>
+        <p className="mb-12">
           Lot filtré · <Link href="/backoffice/blocages">Voir tous les lots</Link>
         </p>
       )}

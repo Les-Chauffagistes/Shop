@@ -20,7 +20,7 @@ function SerialRequired({ failure }: Readonly<{ failure: NonNullable<MachineActi
   const ids = failure.details?.machineIds;
   if (failure.code !== "serial_required") return null;
   return (
-    <p style={{ marginTop: 6 }} data-testid="serial-required">
+    <p className="mt-6" data-testid="serial-required">
       Saisissez le numéro de série de chaque machine reçue{Array.isArray(ids) && ids.length > 0 ? ` (${ids.length} sans numéro)` : ""} : une ligne par
       machine dans le champ « Numéros de série ».
     </p>

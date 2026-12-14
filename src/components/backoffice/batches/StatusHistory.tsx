@@ -7,7 +7,7 @@ export function StatusHistory({ batch }: Readonly<{ batch: Pick<BatchDetail, "ki
   const label = (status: BatchDetail["status"]) => batchStatusLabel(batch.kind, status);
   return (
     <section className="bo-card" aria-labelledby="history">
-      <h2 id="history" style={{ marginBottom: 16 }}>
+      <h2 id="history" className="mb-16">
         Historique
       </h2>
       <ol className="bo-history" reversed>

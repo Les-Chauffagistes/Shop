@@ -65,28 +65,28 @@ export default async function OrderPage({ params }: PageProps<"/lots/[batchId]/c
           <div className="bo-alert bo-alert-warning" role="note">
             <strong>{refusal.message}</strong>
             {refusal.code === "order_already_pending" && eligibility.pendingOrderId && (
-              <div className="bo-actions" style={{ marginTop: 8 }}>
+              <div className="bo-actions mt-8">
                 <Link className="bo-btn bo-btn-secondary bo-btn-sm" href={`/mes-commandes/${eligibility.pendingOrderId}`}>
                   Voir ma facture en attente
                 </Link>
               </div>
             )}
             {refusal.code === "out_of_stock" && (
-              <p style={{ marginTop: 8 }}>
+              <p className="mt-8">
                 {batch.kind === "stock"
                   ? "Plus aucune machine n'est disponible pour l'instant : une place peut se libérer (facture non payée qui expire) ou un réassort arriver. Revenez bientôt."
                   : "Toutes les machines de ce lot sont vendues ou réservées : il n'est pas possible de commander tant qu'il est épuisé."}
               </p>
             )}
             {refusal.code === "out_of_stock" && batch.stockOffer && (
-              <div className="bo-actions" style={{ marginTop: 8 }}>
+              <div className="bo-actions mt-8">
                 <Link className="bo-btn bo-btn-primary bo-btn-sm" href={`/lots/${batch.stockOffer.batchId}`}>
                   Disponible en stock
                 </Link>
               </div>
             )}
             {refusal.code === "batch_not_open" && batch.status === "survey" && (
-              <div className="bo-actions" style={{ marginTop: 8 }}>
+              <div className="bo-actions mt-8">
                 <Link className="bo-btn bo-btn-secondary bo-btn-sm" href={`/lots/${batch.id}`}>
                   Manifester mon intérêt
                 </Link>

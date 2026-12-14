@@ -76,7 +76,7 @@ export default async function BatchesPage({ searchParams }: PageProps<"/backoffi
         </div>
       </div>
 
-      <nav className="bo-chips" aria-label="Filtrer par type" style={{ marginBottom: 10 }}>
+      <nav className="bo-chips mb-10" aria-label="Filtrer par type">
         {KINDS.map((k) => (
           <Link key={k.key} className="bo-chip" href={href(filter.key, k.key)} aria-current={k.key === type.key ? "true" : undefined}>
             {k.label}
@@ -128,7 +128,7 @@ export default async function BatchesPage({ searchParams }: PageProps<"/backoffi
         <>
           <BatchesGrid batches={items} total={total} />
           {pages > 1 && (
-            <nav className="bo-actions" aria-label="Pages" style={{ marginTop: 16 }}>
+            <nav className="bo-actions mt-16" aria-label="Pages">
               {Array.from({ length: pages }, (_, i) => i + 1).map((n) => (
                 <Link
                   key={n}

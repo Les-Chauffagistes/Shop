@@ -50,7 +50,7 @@ async function assignedMachines(order: { id: string; status: string; batch: { id
       .filter((l) => l.orderId === order.id)
       .map((l) => [
         l.lineId,
-        <p key={l.lineId} className="bo-hint" style={{ marginTop: 8 }}>
+        <p key={l.lineId} className="bo-hint mt-8">
           {l.machineId ? (
             <>
               Machine attribuée : <Link href={`/backoffice/machines/${l.machineId}`}>{l.machineSerial ?? "sans numéro"}</Link>
@@ -83,8 +83,8 @@ export default async function AdminOrderPage({ params, searchParams }: PageProps
   const dismissFirst =
     attention !== null && attention.canDismiss && BigInt(order.unsettledSats) <= BigInt(attention.networkFeeSats);
   const dismiss = attention?.canDismiss ? (
-    <div style={{ marginTop: 20 }}>
-      <h3 style={{ marginBottom: 10 }}>Classer sans suite</h3>
+    <div className="mt-20">
+      <h3 className="mb-10">Classer sans suite</h3>
       <DismissExcess
         orderId={order.id}
         unsettledSats={order.unsettledSats}
@@ -102,7 +102,7 @@ export default async function AdminOrderPage({ params, searchParams }: PageProps
             <Link href="/backoffice/a-traiter">À traiter</Link> ·{" "}
             <Link href={`/backoffice/lots/${order.batch.id}`}>{order.batch.name}</Link>
           </nav>
-          <h1 style={{ display: "flex", alignItems: "center", gap: 14, flexWrap: "wrap" }}>
+          <h1 className="row-wrap">
             {order.kindLabel} du {formatDateTime(order.createdAt)} <OrderStatusBadge status={order.status} label={order.statusLabel} />
           </h1>
           <p>
@@ -110,12 +110,12 @@ export default async function AdminOrderPage({ params, searchParams }: PageProps
             <StatusBadge status={order.batch.status} label={order.batch.statusLabel} />
           </p>
           {order.manualSale && (
-            <p className="bo-hint" style={{ marginTop: 6 }}>
+            <p className="bo-hint mt-6">
               Vente manuelle saisie par l&apos;admin n° {order.manualSale.createdBy ?? "?"} · motif : {order.manualSale.reason}
             </p>
           )}
           {order.cancelReason && (
-            <p className="bo-hint" style={{ marginTop: 6 }}>
+            <p className="bo-hint mt-6">
               {CANCEL_REASONS[order.cancelReason] ?? order.cancelReason}
               {order.cancelledAt && <> le {formatDateTime(order.cancelledAt)}</>}
               {order.status !== "cancelled" && ", versement reçu ensuite"}
@@ -126,7 +126,7 @@ export default async function AdminOrderPage({ params, searchParams }: PageProps
 
       <div role="status" aria-live="polite">
         {done && (
-          <div className="bo-alert bo-alert-success" style={{ marginBottom: 20 }}>
+          <div className="bo-alert bo-alert-success mb-20">
             {done}
             {sp.fait === "vente" && (
               <>
@@ -143,29 +143,29 @@ export default async function AdminOrderPage({ params, searchParams }: PageProps
           {attention ? (
             <section className="bo-card bo-attention" aria-labelledby="a-traiter">
               <h2 id="a-traiter">À traiter : {ATTENTION_REASONS[attention.reason] ?? attention.reason}</h2>
-              <p style={{ marginTop: 8 }}>{attention.label}</p>
+              <p className="mt-8">{attention.label}</p>
               {attention.canAccept && (
-                <div style={{ marginTop: 16 }}>
+                <div className="mt-16">
                   <AcceptOrder orderId={order.id} />
                 </div>
               )}
               {/* Excédent au plus égal aux frais : le rembourser coûterait autant ou plus que la somme, classer passe en premier */}
               {dismissFirst && dismiss}
               {attention.canRefund && (
-                <div style={{ marginTop: 20 }}>
-                  <h3 style={{ marginBottom: 10 }}>Rembourser</h3>
+                <div className="mt-20">
+                  <h3 className="mb-10">Rembourser</h3>
                   <AdminRefund orderId={order.id} causes={attention.refundCauses} primary={!dismissFirst} />
                 </div>
               )}
               {!dismissFirst && dismiss}
               {attention.reason === "offchain_refund_unsent" &&
                 unsentOffchain.map((refund) => (
-                  <div key={refund.id} style={{ marginTop: 16 }}>
+                  <div key={refund.id} className="mt-16">
                     <OffchainRefundSend orderId={order.id} refund={refund} />
                   </div>
                 ))}
               {!attention.canAccept && !attention.canRefund && !attention.canDismiss && attention.reason !== "offchain_refund_unsent" && (
-                <p className="bo-hint" style={{ marginTop: 8 }}>
+                <p className="bo-hint mt-8">
                   Aucune action ici : contactez le client, puis renseignez l&apos;adresse de remboursement ci-contre.
                 </p>
               )}
@@ -173,7 +173,7 @@ export default async function AdminOrderPage({ params, searchParams }: PageProps
           ) : (
             <section className="bo-card" aria-labelledby="a-traiter">
               <h2 id="a-traiter">Rien à traiter</h2>
-              <p className="bo-muted" style={{ marginTop: 6 }}>
+              <p className="bo-muted mt-6">
                 {order.actions.awaitingTopUp ? (
                   <>
                     Paiement partiel : {formatSats(p.receivedSats)} reçus sur {formatSats(p.expectedSats)}. L&apos;utilisateur
@@ -192,11 +192,11 @@ export default async function AdminOrderPage({ params, searchParams }: PageProps
           {order.dismissal && (
             <section className="bo-card" aria-labelledby="classement">
               <h2 id="classement">Classé sans suite</h2>
-              <p style={{ marginTop: 8 }}>
+              <p className="mt-8">
                 {formatSats(order.dismissal.sats)} non renvoyés (frais estimés d&apos;un renvoi :{" "}
                 {formatSats(order.dismissal.networkFeeSats)}).
               </p>
-              <p className="bo-hint" style={{ marginTop: 6 }}>
+              <p className="bo-hint mt-6">
                 Le {formatDateTime(order.dismissal.createdAt)} par l&apos;admin n° {order.dismissal.dismissedBy}
                 {order.dismissal.reason ? <> · motif : {order.dismissal.reason}</> : " · sans motif"}
               </p>
@@ -205,7 +205,7 @@ export default async function AdminOrderPage({ params, searchParams }: PageProps
 
           {order.status === "pending_payment" && (
             <section className="bo-card" aria-labelledby="annuler-facture">
-              <h2 id="annuler-facture" style={{ marginBottom: 12 }}>
+              <h2 id="annuler-facture" className="mb-12">
                 Annuler la facture
               </h2>
               <CancelPending orderId={order.id} />
@@ -214,7 +214,7 @@ export default async function AdminOrderPage({ params, searchParams }: PageProps
 
           {order.status === "paid" && (
             <section className="bo-card" aria-labelledby="rabais">
-              <h2 id="rabais" style={{ marginBottom: 12 }}>
+              <h2 id="rabais" className="mb-12">
                 Rabais
               </h2>
               <DiscountForm orderId={order.id} refundableAmount={order.refundableAmount} offchain={offchain} />
@@ -223,7 +223,7 @@ export default async function AdminOrderPage({ params, searchParams }: PageProps
 
           {order.cancelLineCauses.length > 0 && (
             <section className="bo-card" aria-labelledby="annuler">
-              <h2 id="annuler" style={{ marginBottom: 12 }}>
+              <h2 id="annuler" className="mb-12">
                 Annuler des machines
               </h2>
               <CancelLines order={order} />
@@ -243,7 +243,7 @@ export default async function AdminOrderPage({ params, searchParams }: PageProps
           )}
 
           <section className="bo-card" aria-labelledby="remboursements">
-            <h2 id="remboursements" style={{ marginBottom: 12 }}>
+            <h2 id="remboursements" className="mb-12">
               Remboursements
             </h2>
             <RefundList refunds={order.refunds} refundAddress={order.refundAddress} admin />
@@ -252,14 +252,14 @@ export default async function AdminOrderPage({ params, searchParams }: PageProps
 
         <aside className="bo-stack" aria-label="Coordonnées">
           <section className="bo-card" aria-labelledby="contact">
-            <h2 id="contact" style={{ marginBottom: 8 }}>
+            <h2 id="contact" className="mb-8">
               Contact
             </h2>
             <ContactEmails contactEmail={order.contactEmail} profileEmail={order.profileEmail} />
           </section>
           {!offchain && (
             <section className="bo-card" aria-labelledby="adresse-remboursement">
-              <h2 id="adresse-remboursement" style={{ marginBottom: 12 }}>
+              <h2 id="adresse-remboursement" className="mb-12">
                 Adresse de remboursement
               </h2>
               <AdminRefundAddress
@@ -292,13 +292,13 @@ export default async function AdminOrderPage({ params, searchParams }: PageProps
             </section>
           )}
           <section className="bo-card" aria-labelledby="facturation">
-            <h2 id="facturation" style={{ marginBottom: 8 }}>
+            <h2 id="facturation" className="mb-8">
               Facturation
             </h2>
             <AddressBlock address={order.billingAddress} />
           </section>
           <section className="bo-card" aria-labelledby="livraison">
-            <h2 id="livraison" style={{ marginBottom: 8 }}>
+            <h2 id="livraison" className="mb-8">
               Livraison
             </h2>
             <AddressBlock address={order.shippingAddress} />

@@ -59,17 +59,17 @@ function MachineCell({ data: line, context }: Readonly<Cell>) {
         </span>
       )}
       {line.mounting.required.length > 0 && (
-        <span className="bo-muted" style={{ fontSize: 12.5 }}>
+        <span className="bo-muted fs-125">
           à monter : {line.mounting.required.map((i) => i.value).join(" + ")}
         </span>
       )}
       {line.problem === "degraded" && (
-        <span className="bo-muted" style={{ fontSize: 12.5 }} data-testid="degraded-accepted">
+        <span className="bo-muted fs-125" data-testid="degraded-accepted">
           {line.degradedAcceptedAt ? `acceptée par le client le ${formatShortDateTime(line.degradedAcceptedAt)}` : "acceptation du client non enregistrée"}
         </span>
       )}
       {unreplaceable(line, context.replacementAvailable) && (
-        <span className="bo-muted" style={{ fontSize: 12.5 }} data-testid="no-replacement">
+        <span className="bo-muted fs-125" data-testid="no-replacement">
           {NO_REPLACEMENT}
         </span>
       )}
@@ -194,7 +194,7 @@ export function LinesSection({
             ) : (
               <span>{customerName(p.data!.customer.authUserId)}</span>
             )}
-            <Link href={`/backoffice/factures/${p.data!.orderId}`} style={{ fontSize: 12.5 }}>
+            <Link href={`/backoffice/factures/${p.data!.orderId}`} className="fs-125">
               Facture · machine {p.data!.position}
             </Link>
           </span>

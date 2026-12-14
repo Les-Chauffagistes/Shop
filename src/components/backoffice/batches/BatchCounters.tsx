@@ -26,7 +26,7 @@ function Attention({ batch }: Readonly<{ batch: BatchDetail }>) {
   const c = batch.counters;
   if (c.attentionOrders === 0 && c.blockedUsers === 0 && !batch.priorityEndsAt) return null;
   return (
-    <p className="bo-alert bo-alert-info" style={{ marginTop: 12 }}>
+    <p className="bo-alert bo-alert-info mt-12">
       {c.attentionOrders > 0 && (
         <>
           <a href="#factures" className="bo-cell-attention">
@@ -74,12 +74,12 @@ export function BatchCounters({ batch }: Readonly<{ batch: BatchDetail }>) {
       </h2>
       <Stats stats={stats} />
       <Attention batch={batch} />
-      <p className="bo-hint" style={{ marginTop: 10 }} data-testid="quality-counters">
+      <p className="bo-hint mt-10" data-testid="quality-counters">
         Machines : <strong>{plural(c.okMachines, "OK", "OK")}</strong> · <strong>{plural(c.degradedMachines, "dégradée", "dégradées")}</strong>
         {c.machinesToStockDegraded > 0 && <> (dont {plural(c.machinesToStockDegraded, "invendue dégradée", "invendues dégradées")}, partiront au stock)</>}
         {" · "}commandes servies : {plural(c.okLines, "par une machine OK", "par une machine OK")}, {plural(c.degradedLines, "par une machine dégradée", "par une machine dégradée")}.
       </p>
-      <p className="bo-hint" style={{ marginTop: 10 }}>
+      <p className="bo-hint mt-10">
         {batch.kind === "wholesale" && (
           <>
             Prix d&apos;achat {formatCents(batch.purchasePrice)}

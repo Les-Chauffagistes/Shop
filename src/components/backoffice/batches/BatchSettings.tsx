@@ -68,7 +68,7 @@ export function BatchSettings({ batch: fromServer, models }: Readonly<{ batch: B
   return (
     <>
       {draft && (
-        <p className="bo-alert bo-alert-info" style={{ marginBottom: 16 }}>
+        <p className="bo-alert bo-alert-info mb-16">
           Vos saisies sont reportées sur la version actuelle du lot. Vérifiez-les, puis enregistrez.
         </p>
       )}
@@ -89,9 +89,9 @@ export function BatchSettings({ batch: fromServer, models }: Readonly<{ batch: B
         }}
       />
       {conflict && !reloaded && (
-        <div className="bo-alert bo-alert-warning" role="alert" style={{ marginTop: 16 }}>
+        <div className="bo-alert bo-alert-warning mt-16" role="alert">
           <strong>{conflict.message}</strong>
-          <p style={{ marginTop: 4 }}>
+          <p className="mt-4">
             Vos saisies restent affichées dans le formulaire. Rechargez le lot pour voir sa version actuelle : vous
             pourrez ensuite les reprendre.
           </p>
@@ -101,9 +101,9 @@ export function BatchSettings({ batch: fromServer, models }: Readonly<{ batch: B
         </div>
       )}
       {conflict && reloaded && lines.length > 0 && (
-        <section className="bo-alert bo-alert-info" aria-labelledby="unsaved-title" style={{ marginTop: 16 }}>
+        <section className="bo-alert bo-alert-info mt-16" aria-labelledby="unsaved-title">
           <strong id="unsaved-title">Vos saisies non enregistrées</strong>
-          <p style={{ marginTop: 4 }}>
+          <p className="mt-4">
             Le formulaire affiche maintenant la version actuelle du lot. Vos saisies refusées :
           </p>
           <ul>
@@ -112,7 +112,7 @@ export function BatchSettings({ batch: fromServer, models }: Readonly<{ batch: B
             ))}
           </ul>
           {lost.length > 0 && (
-            <p style={{ marginTop: 6 }}>
+            <p className="mt-6">
               Certaines ne peuvent plus être reprises telles quelles (champ désormais figé ou modèle changé) : reportez-les
               à la main si besoin.
             </p>
@@ -127,7 +127,7 @@ export function BatchSettings({ batch: fromServer, models }: Readonly<{ batch: B
           </div>
         </section>
       )}
-      <div style={{ marginTop: 12 }}>
+      <div className="mt-12">
         <Notice message={notice} />
       </div>
     </>

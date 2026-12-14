@@ -10,7 +10,7 @@ export function AccessDenied({ pseudo, switchAccountUrl }: Readonly<{ pseudo: st
         {pseudo ? <>Le compte « {pseudo} » n&apos;a</> : <>Votre compte n&apos;a</>} pas accès au backoffice de la
         boutique. Si vous pensez qu&apos;il s&apos;agit d&apos;une erreur, contactez un administrateur.
       </p>
-      <div className="bo-actions" style={{ justifyContent: "center" }}>
+      <div className="bo-actions justify-center">
         <Link className="bo-btn bo-btn-secondary" href="/">
           Retour à la boutique
         </Link>
