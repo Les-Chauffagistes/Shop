@@ -57,7 +57,7 @@ Claude (session principale) joue le rôle de **Gestion de projet** : il découpe
 | Client test | `customer-tester` | Non | scénarios et bugs (`docs/reviews/`) |
 | Logisticien test | `logistician-tester` | Non | scénarios et bugs (`docs/reviews/`) |
 
-Les agents de revue et de test n'écrivent que dans `docs/reviews/` (et leurs scénarios Playwright dans `e2e/customer/` ou `e2e/backoffice/` pour les deux testeurs). Ils signalent, ils ne corrigent pas. Ces rapports, leurs captures et les scénarios d'exploration des testeurs restent locaux (ignorés par git) : seules les décisions retenues vont dans `docs/roadmap.md` et les tests utiles dans `e2e/` et `tests/`.
+Les agents de revue et de test n'écrivent que dans `docs/reviews/` (et leurs scénarios Playwright d'exploration dans `e2e/customer/` ou `e2e/logistician/`, jamais dans les dossiers suivis). Ils signalent, ils ne corrigent pas. Ces rapports, leurs captures et les scénarios d'exploration des testeurs restent locaux (ignorés par git) : seules les décisions retenues vont dans `docs/roadmap.md` et les tests utiles dans `e2e/` et `tests/`.
 
 ### Boucle de travail d'un jalon
 1. **Cadrage** (gestion de projet) : objectif, périmètre, critères d'acceptation, rédigés dans `docs/roadmap.md`.
@@ -95,6 +95,29 @@ Constat (session du 2026-11-10 au 2026-11-15) : environ 20 agents, de 130 k à 4
 - **Un agent à la fois** sur la base de test, le port e2e et `next dev` (déjà acté plus haut).
 - **L'orchestrateur prévient Hugo quand il est temps de compacter ou de changer de session**, sans attendre qu'il le demande. Déclencheurs : fin d'un jalon ou d'un lot important ; contexte au-delà d'environ 40 % de la fenêtre (le vérifier avec `/context`) ; environ cinq rapports d'agent accumulés dans la conversation ; avant de lancer un lot lourd quand la session est déjà chargée. Avant de le dire : mettre à jour `docs/roadmap.md` (section « Reprise ») et `docs/api.md` (règle « Documentation de reprise à jour »), puis donner à Hugo en quelques lignes l'état, la prochaine action et la phrase à coller dans la nouvelle session (par exemple « Reprends le jalon R : lis `docs/roadmap.md` section Reprise »).
 
+## Conventions de code
+
+### Organisation des dossiers
+- `src/server/` : domaine et accès aux données (jamais importé par un composant client). Les types partagés `Tx`, `Db` et `Actor` viennent de `src/server/types.ts` : ne pas les redéfinir dans un module. Les refus nommés de la base (contrainte → code d'API) sont dans `src/server/db-errors.ts` ; le mécanisme d'erreurs (`ApiError`, `withErrorHandling`) dans `src/server/errors.ts`.
+- `src/lib/` : code pur partagé par le serveur et le navigateur (formats `money.ts`, `dates.ts`, `decimal.ts`, `plural.ts`, client HTTP `api-client.ts`). Un format ou un client d'API ne se met pas dans `components/`.
+- `src/components/shop/` et `src/components/backoffice/` : composants d'un espace. Ce qui sert aux deux espaces va dans `src/lib/`.
+- Une route d'API est toujours `export const VERBE = withErrorHandling(async …)` : garde (`requireUser` / `requireBackoffice`), lecture validée (`readJson`, `pathId`), appel d'une fonction de domaine, `json(...)`. Seule exception : `api/health`, qui renvoie son propre 503.
+- Taille : un module de domaine ou un composant qui dépasse environ 800 lignes se découpe par responsabilité avant d'y ajouter du code (entrées zod, lecture, écriture, règles pures).
+
+### Base de données
+- **Une migration déjà créée est immuable** : tout changement de schéma passe par une nouvelle migration (`npm run db:migrate`), jamais par la modification d'un fichier existant. Valable à partir du 2026-12-14 ; les migrations antérieures ont été consolidées par domaine le 2026-11-10 et restent telles quelles.
+- Une règle écrite en SQL et en TypeScript est liée par un test d'égalité exhaustif (voir les tests `*-vs-sql`).
+
+### Tests
+- Nommer un fichier de test par son **sujet** (`orders-refund-address-and-renounce.test.ts`), jamais par un code de lot ou de jalon (`v5e`, `l1`). Un numéro de version n'a pas sa place dans un titre de `describe` ou de `it`.
+- `e2e/` ne contient que des scénarios avec assertions. Aucun `console.log`, aucune capture ni attente fixe : les explorations vont dans `e2e/customer/` ou `e2e/logistician/` (ignorés par git).
+- Les artefacts de résultat (`e2e/.results-*`, `coverage/`) ne sont pas suivis par git.
+
+### Style
+- Le style statique passe par des classes dans `boutique.css` ou `backoffice.css` ; `style={{ … }}` est réservé aux valeurs calculées (largeur d'une barre, couleur venue des données). Un même style inline répété trois fois devient une classe.
+- Ne pas exporter un symbole qui n'est importé nulle part ailleurs.
+- Pas de `console.log` hors `prisma/seed.ts` et des journaux d'erreur structurés du serveur.
+
 ## Jalons proposés
 Ordre indicatif, à ajuster avec Hugo.
 
@@ -108,20 +131,4 @@ Ordre indicatif, à ajuster avec Hugo.
 7. **Expédition et suivi** : remise au transporteur, lien de suivi, notifications d'avancement aux utilisateurs.
 8. **Durcissement** : observabilité, déploiement Swarm, sauvegardes, revue de sécurité.
 
-## Écarts connus entre `specs.md` et `schema.dbml` (à traiter au jalon 0 ou 1)
-- `batch_status` ne couvre pas tous les statuts du métier (Sondage, Précommande, Commande en cours, Attente de réception, Contrôle, Tuning, Packaging).
-- Le lot n'a ni quantité, ni prix d'achat, ni prix de revente distinct. Son nom est optionnel alors que le métier prévoit un nom par défaut `{qtt} {modèle}`.
-- `Model.hashrate` est optionnel alors que la spec le demande. `Model.hashboard_qtt` et `Model.name` sont conformes.
-- `BatchOptionValue` couvre dérogation de prix, quantité maximale et retrait d'option, mais l'équivalence « option retirée » = `enabled = false` est à confirmer.
-- Manquent : paiement, coordonnées de facturation et de livraison, commande et suivi du matériel d'options (commandé, en attente, livré), suivi du transporteur, historique des statuts, adresse de l'utilisateur.
-- La spec parle d'une précommande sans argent (intérêt) puis d'une précommande payante : le schéma n'a qu'une Wishlist et un Claim, la frontière paiement/claim est à définir.
-- La spec impose qu'un défaut existe toujours par option : à garantir en base ou en domaine (aujourd'hui rien ne l'empêche).
-- Le prix de revente conseillé et le prix de lot ne sont pas modélisés dans `Batch.unit_price` : préciser s'il s'agit du prix de revente.
-- `User` n'a pas de champs d'adresse (commentaire laissé en suspens).
-
-## Questions ouvertes
-- Rapprochement des paiements Bitcoin : adresse par commande, service externe, validation manuelle ?
-- Que devient une précommande si le lot est abandonné après sondage ou précommande (remboursement, délai) ?
-- Comment départager les utilisateurs « prioritaires » si la demande dépasse le stock ?
-- Un utilisateur peut-il commander plusieurs machines du même lot ?
-- Notifications aux utilisateurs : e-mail, dans l'app, les deux ? Un service existant est-il réutilisable ?
+Les écarts anciens entre `specs.md` et `schema.dbml` et les premières questions ouvertes ont tous été tranchés : voir `docs/roadmap.md` (décisions de Hugo et « Questions ouvertes »).
